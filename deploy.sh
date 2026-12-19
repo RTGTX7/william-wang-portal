@@ -13,7 +13,7 @@ tar -C dist -cf - . | ssh nas 'mkdir -p /volume1/web/portal && tar -C /volume1/w
 echo "[3/4] restart portal-server on NAS (:8091)..."
 cat deploy/portal-server.py | ssh nas 'cat > /volume1/web/portal-server.py'
 ssh nas 'pkill -f "[p]ortal-server.py"; true'
-ssh nas 'cd /volume1/web && nohup python3 portal-server.py >/tmp/portal-server.log 2>&1 </dev/null & sleep 2; netstat -tln | grep ":8091 "'
+ssh nas 'cd /volume1/web && setsid python3 portal-server.py >/tmp/portal-server.log 2>&1 </dev/null & sleep 2; netstat -tln | grep ":8091 "'
 
 echo "[4/4] verify public..."
 curl -s -m 15 -o /dev/null -w "home:%{http_code} " https://anime.bbmi.me/
