@@ -16,6 +16,6 @@ ssh nas 'pkill -f "[p]ortal-server.py"; true'
 ssh nas 'cd /volume1/web && nohup python3 portal-server.py >/tmp/portal-server.log 2>&1 </dev/null & sleep 2; netstat -tln | grep ":8091 "'
 
 echo "[4/4] verify public..."
-curl -s -o /dev/null -w "home:%{http_code} " https://anime.bbmi.me/
-curl -s -o /dev/null -w "post:%{http_code}\n" https://anime.bbmi.me/posts/typecho/3/
+curl -s -m 15 -o /dev/null -w "home:%{http_code} " https://anime.bbmi.me/
+curl -s -m 15 -o /dev/null -w "post:%{http_code}\n" https://anime.bbmi.me/posts/typecho/3/
 echo "done."
