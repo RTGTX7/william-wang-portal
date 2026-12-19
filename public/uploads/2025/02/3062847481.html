@@ -1,0 +1,1824 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vditor UTF-8 Render</title>
+    
+    <!-- Ensure UTF-8 is properly set -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <!-- Vditor Styles -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/vditor@3.9.4/dist/index.css"/>
+
+    <!-- Vditor Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/vditor@3.9.4/dist/js/i18n/zh_CN.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vditor@3.9.4/dist/method.min.js"></script>
+</head>
+<body><div class="vditor-reset" id="preview"><h1>Q1</h1>
+<ol>
+<li>
+<p>Given n independent sample points <span class="language-math"> x_i, i = 1, \dots, n </span> from a Laplace distribution with PDF</p>
+<div class="language-math">f(x) = \frac{\lambda}{2} e^{-\lambda |x|}</div>
+<p>Provide MLE estimators for the parameter <span class="language-math"> \lambda </span>.</p>
+</li>
+<li>
+<p>The log-likelihood for <span class="language-math">n</span> i.i.d. samples <span class="language-math">x_1,\dots,x_n</span> from the Laplace distribution</p>
+</li>
+</ol>
+<div class="language-math">f(x)=\frac{\lambda}{2} e^{-\lambda|x|}\space \Rightarrow \space \ell(\lambda)
+=\sum_{i=1}^n \ln\left(\frac{\lambda}{2}\right)
+- \lambda\sum_{i=1}^n |x_i|
+= n \ln(\lambda) - n\ln(2) - \lambda \sum_{i=1}^n |x_i|.</div>
+<ol start="2">
+<li>Differentiate and set to zero:</li>
+</ol>
+<div class="language-math">\frac{d\,\ell(\lambda)}{d\lambda}
+= \frac{n}{\lambda} - \sum_{i=1}^n |x_i| = 0
+\quad\Longrightarrow\quad
+\hat{\lambda} 
+= \frac{n}{\displaystyle \sum_{i=1}^n |x_i|}.</div>
+<ol start="3">
+<li>The second derivative<br />
+<span class="language-math">\frac{d^2\,\ell(\lambda)}{d\lambda^2}=-\frac{n}{\lambda^2}&lt;0</span><br />
+confirms a maximum.</li>
+</ol>
+<p>Thus, the MLE for <span class="language-math">\lambda</span> is</p>
+<div class="language-math">\boxed{\hat{\lambda} = \frac{n}{\sum_{i=1}^n |x_i|}}.</div>
+<h1>Q2</h1>
+<ol start="2">
+<li>Maximum entropy is often used to select an a priori distribution when there is very little information about the RV. Consider the Bernoulli distribution <span class="language-math"> p(x) = \begin{cases} p, &amp; x = 1 \\ 1 - p, &amp; x = 0 \\ 0, &amp; \text{otherwise} \end{cases} </span>. Find its entropy <span class="language-math"> H(X) </span> and prove analytically that <span class="language-math"> H(X) </span> achieves its maximum when <span class="language-math"> p = \frac{1}{2} </span>.</li>
+<li>For a Bernoulli random variable <span class="language-math">X</span> with <span class="language-math">\Pr(X=1)=p</span> and <span class="language-math">\Pr(X=0)=1-p</span>, its entropy is</li>
+</ol>
+<div class="language-math">H(X)=-p\ln p-(1-p)\ln(1-p).</div>
+<ol start="2">
+<li>Differentiate</li>
+</ol>
+<div class="language-math">\frac{d\,H}{dp}
+= -\ln p - 1 + \ln(1-p) + 1
+= \ln\!\bigl(\tfrac{1-p}{p}\bigr) 
+= 0
+\quad\Longrightarrow\quad
+\tfrac{1-p}{p}=1 \quad\Longrightarrow\quad p=\tfrac12.</div>
+<p>Second derivative</p>
+<div class="language-math">
+\frac{d^2 H}{dp^2} = -\frac{1}{p} - \frac{1}{1-p}
+</div>
+<p>
+Since <span class="language-math">\frac{d^2 H}{dp^2} < 0</span> for <span class="language-math">0 < p < 1</span>, it implies that <span class="language-math">H(X)</span> has a maximum at <span class="language-math">p = \frac{1}{2}</span>.
+</p>
+
+<h1>Q3</h1>
+<ol start="3">
+<li>A multivariate logistic regression model has been built to predict the propensity of shoppers to perform a repeat purchase of a free gift that they are given. The input features used by the model are the age of the customer, the socioeconomic band to which the customer belongs (a, b, or c), the average amount of money the customer spends on each visit to the shop, and the average number of visits the customer makes to the shop per week. This model is being used by the marketing department to determine who should be given the free gift. The weights in the trained model are shown in the following table. It is assumed that one hot coding is used for a, b, and c. Furthermore, if both b and c are 0, a will be used. Therefore, a is encoded as <span class="language-math">b = c = 0</span>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercept (<span class="language-math">w[0]</span>)</td>
+<td>-3.82398</td>
+</tr>
+<tr>
+<td>AGE</td>
+<td>-0.02909</td>
+</tr>
+<tr>
+<td>Socioeconomic BAND B</td>
+<td>-0.00980</td>
+</tr>
+<tr>
+<td>Socioeconomic BAND C</td>
+<td>-0.19558</td>
+</tr>
+<tr>
+<td>SHOP VALUE</td>
+<td>0.02999</td>
+</tr>
+<tr>
+<td>SHOP FREQUENCY</td>
+<td>0.74572</td>
+</tr>
+</tbody>
+</table>
+<p>Use this model to make predictions for each of the following query instances.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>AGE</th>
+<th>Socioeconomic BAND</th>
+<th>SHOP FREQUENCY</th>
+<th>SHOP VALUE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>56</td>
+<td>b</td>
+<td>1.60</td>
+<td>109.32</td>
+</tr>
+<tr>
+<td>2</td>
+<td>21</td>
+<td>c</td>
+<td>4.92</td>
+<td>11.28</td>
+</tr>
+<tr>
+<td>3</td>
+<td>48</td>
+<td>b</td>
+<td>1.21</td>
+<td>161.19</td>
+</tr>
+<tr>
+<td>4</td>
+<td>37</td>
+<td>c</td>
+<td>0.72</td>
+<td>170.65</td>
+</tr>
+<tr>
+<td>5</td>
+<td>32</td>
+<td>a</td>
+<td>1.08</td>
+<td>165.39</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">import math
+
+# Given weights:
+w0          = -3.82398
+w_age       = -0.02909
+w_band_b    = -0.09089
+w_band_c    = -0.19558
+w_value     =  0.02999
+w_frequency =  0.74572
+
+# Helper function to compute sigmoid
+def sigmoid(z):
+    return 1.0 / (1.0 + math.exp(-z))
+
+# (Age, Band, ShopFrequency, ShopValue)
+queries = [
+    (56, 'b', 1.60, 109.32),
+    (21, 'c', 4.92,  11.28),
+    (48, 'a', 1.21, 161.19),
+    (37, 'c', 0.72, 170.65),
+    (32, 'a', 1.08, 165.39)
+]
+
+# One-hot encoding for socioeconomic band: a =&gt; (0,0), b =&gt; (1,0), c =&gt; (0,1)
+def encode_band(band):
+    if band == 'a':
+        return (0,0)
+    elif band == 'b':
+        return (1,0)
+    elif band == 'c':
+        return (0,1)
+
+# Compute predictions
+for i, (age, band, freq, val) in enumerate(queries, start=1):
+    b_enc, c_enc = encode_band(band)
+    logit = (w0
+             + w_age       * age
+             + w_band_b    * b_enc
+             + w_band_c    * c_enc
+             + w_value     * val
+             + w_frequency * freq)
+    # Probability
+    prob = sigmoid(logit)
+    print(f&quot;Query {i}: logit = {logit:.4f}, predicted probability = {prob:.4f}&quot;)
+</code></pre>
+<p>Query 1: logit = -1.0723, predicted probability = 0.2550<br />
+Query 2: logit = -0.6232, predicted probability = 0.3490<br />
+Query 3: logit = 0.5161, predicted probability = 0.6262<br />
+Query 4: logit = 0.5588, predicted probability = 0.6362<br />
+Query 5: logit = 1.0106, predicted probability = 0.7331</p>
+<p>Regression model:</p>
+<div class="language-math">\text{logit} = w_0 + w_{\text{age}}\cdot\text{Age} 
++ w_{\text{bandB}}\cdot I_{\{\text{band=B}\}}
++ w_{\text{bandC}}\cdot I_{\{\text{band=C}\}}
++ w_{\text{value}}\cdot\text{ShopValue}
++ w_{\text{freq}}\cdot\text{ShopFrequency}.</div>
+<p>Then the predicted probability is the sigmoid of this linear combination:</p>
+<div class="language-math">= \frac{1}{1 + e^{-\text{logit}}}.</div>
+<p>For each row, substitute the features (with appropriate one‐hot encoding for the band) and compute for the five queries are:</p>
+<ul>
+<li><span class="language-math">p \approx 0.255</span></li>
+<li><span class="language-math">p \approx 0.349</span></li>
+<li><span class="language-math">p \approx 0.626</span></li>
+<li><span class="language-math">p \approx 0.637</span></li>
+<li><span class="language-math">p \approx 0.731</span></li>
+</ul>
+<h1>Q4</h1>
+<ol start="4">
+<li>In building multivariate logistic regression models, it is recommended that all continuous input features be normalized to the range [-1,1]. The following table shows a data quality report for the dataset used to train the model described in the last question.</li>
+</ol>
+<h3>Data Quality Report</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>%</th>
+<th>Count</th>
+<th>Miss.</th>
+<th>Card.</th>
+<th>Min.</th>
+<th>Qrt.</th>
+<th>Mean</th>
+<th>Median</th>
+<th>Qrt.</th>
+<th>Max.</th>
+<th>Std. Dev.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AGE</td>
+<td>%</td>
+<td>5,200</td>
+<td>6</td>
+<td>40</td>
+<td>18</td>
+<td>22</td>
+<td>32.7</td>
+<td>32</td>
+<td>32</td>
+<td>63</td>
+<td>12.2</td>
+</tr>
+<tr>
+<td>SHOP FREQUENCY</td>
+<td>%</td>
+<td>5,200</td>
+<td>0</td>
+<td>316</td>
+<td>0.2</td>
+<td>1.0</td>
+<td>2.2</td>
+<td>1.3</td>
+<td>1.3</td>
+<td>4.3</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>SHOP VALUE</td>
+<td>%</td>
+<td>5,200</td>
+<td>0</td>
+<td>3,730</td>
+<td>5</td>
+<td>11.8</td>
+<td>101.9</td>
+<td>100.14</td>
+<td>100.14</td>
+<td>174.6</td>
+<td>230.7</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>%</th>
+<th>Count</th>
+<th>Miss.</th>
+<th>Card.</th>
+<th>Mode</th>
+<th>Mode Count</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOCIOECONOMIC BAND</td>
+<td>%</td>
+<td>5,200</td>
+<td>8</td>
+<td>3</td>
+<td>a</td>
+<td>2,664</td>
+<td>51.2</td>
+</tr>
+<tr>
+<td>REPEAT PURCHASE</td>
+<td>%</td>
+<td>5,200</td>
+<td>0</td>
+<td>2</td>
+<td>no</td>
+<td>2,791</td>
+<td>53.7</td>
+</tr>
+</tbody>
+</table>
+<p>On the basis of the information in this report, all continuous features were normalized using range normalization, and any missing values were replaced using mean for imputing continuous features and mode for imputing categorical features. After applying these data preparation operations, a multivariate logistic regression model was trained to give the weights shown in the following table.</p>
+<h3>Model Weights</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercept (<span class="language-math">w[0]</span>)</td>
+<td>0.6679</td>
+</tr>
+<tr>
+<td>AGE</td>
+<td>-0.5795</td>
+</tr>
+<tr>
+<td>SOCIOECONOMIC BAND B</td>
+<td>-0.1981</td>
+</tr>
+<tr>
+<td>SOCIOECONOMIC BAND C</td>
+<td>-0.2318</td>
+</tr>
+<tr>
+<td>SHOP VALUE</td>
+<td>3.4091</td>
+</tr>
+<tr>
+<td>SHOP FREQUENCY</td>
+<td>2.0499</td>
+</tr>
+</tbody>
+</table>
+<p>Use this model to make predictions for each of the query instances shown in the following table (question marks refer to missing values).</p>
+<h3>Query Instances</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>AGE</th>
+<th>Socioeconomic BAND</th>
+<th>SHOP FREQUENCY</th>
+<th>SHOP VALUE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>38</td>
+<td>a</td>
+<td>1.90</td>
+<td>165.39</td>
+</tr>
+<tr>
+<td>2</td>
+<td>56</td>
+<td>b</td>
+<td>1.60</td>
+<td>109.32</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18</td>
+<td>c</td>
+<td>6.00</td>
+<td>10.09</td>
+</tr>
+<tr>
+<td>4</td>
+<td>?</td>
+<td>b</td>
+<td>1.33</td>
+<td>204.62</td>
+</tr>
+<tr>
+<td>5</td>
+<td>62</td>
+<td>?</td>
+<td>0.85</td>
+<td>110.50</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+
+# Given data
+min_age, max_age = 18, 63
+min_shop_freq, max_shop_freq = 0.2, 4.3
+min_shop_value, max_shop_value = 5, 174.6
+mean_age = 32.7
+mode_socioeconomic_band = &quot;a&quot;
+
+# Model weights
+intercept = 0.6679
+weights = {
+    &quot;AGE&quot;: -0.5795,
+    &quot;SOCIOECONOMIC_BAND_B&quot;: -0.1981,
+    &quot;SOCIOECONOMIC_BAND_C&quot;: -0.2318,
+    &quot;SHOP_VALUE&quot;: 3.4091,
+    &quot;SHOP_FREQUENCY&quot;: 2.0499,
+}
+
+# Query data (before imputation and normalization)
+query_instances = pd.DataFrame([
+    [1, 38, 'a', 1.90, 165.39],
+    [2, 56, 'b', 1.60, 109.32],
+    [3, 18, 'c', 6.00, 10.09],
+    [4, np.nan, 'b', 1.33, 204.62],
+    [5, 62, np.nan, 0.85, 110.50],
+], columns=[&quot;ID&quot;, &quot;AGE&quot;, &quot;SOCIOECONOMIC_BAND&quot;, &quot;SHOP_FREQUENCY&quot;, &quot;SHOP_VALUE&quot;])
+
+#missing values
+query_instances[&quot;AGE&quot;].fillna(mean_age, inplace=True)
+query_instances[&quot;SOCIOECONOMIC_BAND&quot;].fillna(mode_socioeconomic_band, inplace=True)
+
+# Normalize continuous features to [-1,1] range
+query_instances[&quot;AGE&quot;] = 2 * (query_instances[&quot;AGE&quot;] - min_age) / (max_age - min_age) - 1
+query_instances[&quot;SHOP_FREQUENCY&quot;] = 2 * (query_instances[&quot;SHOP_FREQUENCY&quot;] - min_shop_freq) / (max_shop_freq - min_shop_freq) - 1
+query_instances[&quot;SHOP_VALUE&quot;] = 2 * (query_instances[&quot;SHOP_VALUE&quot;] - min_shop_value) / (max_shop_value - min_shop_value) - 1
+
+# Encode categorical variables
+query_instances[&quot;SOCIOECONOMIC_BAND_B&quot;] = (query_instances[&quot;SOCIOECONOMIC_BAND&quot;] == 'b').astype(int)
+query_instances[&quot;SOCIOECONOMIC_BAND_C&quot;] = (query_instances[&quot;SOCIOECONOMIC_BAND&quot;] == 'c').astype(int)
+
+# Compute logistic regression predictions
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+# Compute linear combination of inputs and weights
+linear_combination = (
+    intercept +
+    weights[&quot;AGE&quot;] * query_instances[&quot;AGE&quot;] +
+    weights[&quot;SOCIOECONOMIC_BAND_B&quot;] * query_instances[&quot;SOCIOECONOMIC_BAND_B&quot;] +
+    weights[&quot;SOCIOECONOMIC_BAND_C&quot;] * query_instances[&quot;SOCIOECONOMIC_BAND_C&quot;] +
+    weights[&quot;SHOP_FREQUENCY&quot;] * query_instances[&quot;SHOP_FREQUENCY&quot;] +
+    weights[&quot;SHOP_VALUE&quot;] * query_instances[&quot;SHOP_VALUE&quot;]
+)
+
+# Apply sigmoid function to get probabilities
+query_instances[&quot;PREDICTION&quot;] = sigmoid(linear_combination)
+query_instances[[&quot;ID&quot;, &quot;PREDICTION&quot;]]
+</code></pre>
+<ul>
+<li>Query 1: <span class="language-math">0.968</span></li>
+<li>Query 2: <span class="language-math">0.551</span></li>
+<li>Query 3: <span class="language-math">0.826</span></li>
+<li>Query 4: <span class="language-math">0.987</span></li>
+<li>Query 5: <span class="language-math">0.388</span></li>
+</ul>
+<h1>Q5</h1>
+<ol start="5">
+<li>Consider the training for logistic regression model. Assume <span class="language-math">K = 2</span>, <span class="language-math">y = 0</span> or <span class="language-math">1</span>. The loss function is defined below.</li>
+</ol>
+<div class="language-math">J(w) = -y \log(\sigma(z)) - (1 - y) \log(1 - \sigma(z))</div>
+<p>where <span class="language-math">z = w^T x, x_0 = 1</span>.</p>
+<h2>(a) Show that</h2>
+<div class="language-math">\nabla_w J(w) = -x(y - \sigma(z))</div>
+<div class="language-math">z = w^T x, 
+\quad \sigma(z) = \frac{1}{1+e^{-z}}, 
+\quad
+J(w) = -\,y \,\log\!\bigl(\sigma(z)\bigr) \;-\; \bigl(1-y\bigr)\,\log\!\bigl(1-\sigma(z)\bigr).</div>
+<p>We want <span class="language-math">\nabla_{w} J(w)</span>.  A standard result (or by direct differentiation) shows:</p>
+<div class="language-math">\frac{\partial}{\partial z}\,J(w) 
+= -\,\frac{y}{\sigma(z)}\,\sigma'(z) 
+\;-\;\frac{1-y}{1-\sigma(z)}\,[-\sigma'(z)],</div>
+<p>where <span class="language-math">\sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr)</span>.</p>
+<p>Simplify:</p>
+<div class="language-math">\frac{\partial}{\partial z}\,J(w) 
+= -\,y \,\frac{\sigma'(z)}{\sigma(z)} \;+\;(1-y)\,\frac{\sigma'(z)}{1-\sigma(z)}.</div>
+<div class="language-math">\frac{\partial}{\partial z}\,J(w)
+= \sigma(z)\bigl(1-\sigma(z)\bigr)\!
+\Bigl(
+-\,\frac{y}{\sigma(z)} \;+\; \frac{1-y}{\,1-\sigma(z}\Bigr).</div>
+<p>A little algebra shows that this combination inside the parentheses becomes <span class="language-math">\sigma(z) - y</span>.  Indeed:</p>
+<div class="language-math">-\,y \,\frac{1}{\sigma(z)} + (1-y)\,\frac{1}{1-\sigma(z)}
+= \frac{-\,y\,[1-\sigma(z)] + (1-y)\,\sigma(z)}{\sigma(z)\,\bigl(1-\sigma(z)\bigr)} 
+= \frac{\sigma(z) - y}{\sigma(z)\,\bigl(1-\sigma(z)\bigr)}.
+
+\frac{\partial J}{\partial z} 
+= \sigma(z) - y.</div>
+<p>Finally, by the chain rule with <span class="language-math">z = w^T x</span> and <span class="language-math">\nabla_z z = x</span>:</p>
+<div class="language-math">\nabla_{w}\,J(w) 
+\;=\; \bigl[\sigma(z) - y\bigr]\,x 
+\;=\;
+-\,x\,(y \;-\;\sigma(z)).</div>
+<h2>(b)</h2>
+<p>Now change the encoding for <span class="language-math">y</span> to <span class="language-math">y = -1</span>, or <span class="language-math">1</span>. Show the result again. Explain the impact of this change.</p>
+<div class="language-math">\nabla_{\mathbf{w}} J(\mathbf{w}) = -\,\mathbf{x}\,[y - \sigma(z)].</div>
+<p>Now, we switch the labels to <span class="language-math">y \in \{-1, +1\}</span>. Below is the new loss function and the corresponding gradient derivation.</p>
+<h3>Loss Function (<span class="language-math">y \in \{-1, +1\}</span>)</h3>
+<p>When <span class="language-math">y</span> takes values <span class="language-math">\pm 1</span>, we can replace the original <span class="language-math">\{0,1\}</span> indicator with the following:</p>
+<div class="language-math">\mathbb{1}[\,y=+1\,] = \frac{1 + y}{2},
+\quad
+\mathbb{1}[\,y=-1\,] = \frac{1 - y}{2}.</div>
+<div class="language-math">\boxed{
+J(\mathbf{w}) = -\,\frac{1 + y}{2}\,\ln\bigl(\sigma(z)\bigr) - \frac{1 - y}{2}\,\ln\bigl(1 - \sigma(z)\bigr),
+}</div>
+<p>where <span class="language-math">z = \mathbf{w}^\top \mathbf{x}</span> and <span class="language-math">\sigma(z) = \frac{1}{1+e^{-z}}</span>.</p>
+<h3>Gradient Derivation Preparation</h3>
+<div class="language-math">z = \mathbf{w}^\top \mathbf{x}, 
+\quad 
+\sigma(z) = \frac{1}{1 + e^{-z}}.</div>
+<p>To compute the gradient of the loss function <span class="language-math">J(\mathbf{w})</span> with respect to <span class="language-math">\mathbf{w}</span>, we first compute the derivative of <span class="language-math">z</span>, and then multiply by <span class="language-math">\frac{\partial z}{\partial \mathbf{w}} = \mathbf{x}</span>:</p>
+<div class="language-math">\nabla_{\mathbf{w}} J(\mathbf{w}) = \frac{\partial J}{\partial z} \cdot \frac{\partial z}{\partial \mathbf{w}} = \left( \frac{\partial J}{\partial z} \right) \mathbf{x}.</div>
+<h3>Derivation of <span class="language-math">\frac{\partial J}{\partial z}</span></h3>
+<div class="language-math">\begin{aligned}
+J(\mathbf{w}) &amp;= -\frac{1 + y}{2}\,\ln\bigl(\sigma(z)\bigr) - \frac{1 - y}{2}\,\ln\bigl(1-\sigma(z)\bigr), \\
+\frac{\partial J}{\partial z} &amp;= -\frac{1 + y}{2}\,\underbrace{\frac{\partial}{\partial z}\bigl[\ln(\sigma(z))\bigr]}_{\frac{1}{\sigma(z)}\,\sigma'(z)} - \frac{1 - y}{2}\,\underbrace{\frac{\partial}{\partial z}\bigl[\ln(1-\sigma(z))\bigr]}_{\frac{1}{1-\sigma(z)}\cdot[-\sigma'(z)]}.
+\end{aligned}</div>
+<div class="language-math">\sigma'(z) = \sigma(z)\,[1 - \sigma(z)],</div>
+<div class="language-math">\frac{\partial}{\partial z}\ln(\sigma(z)) = \frac{\sigma'(z)}{\sigma(z)} = \frac{\sigma(z)[1 - \sigma(z)]}{\sigma(z)} = 1 - \sigma(z),</div>
+<div class="language-math">\frac{\partial}{\partial z}\ln\bigl(1 - \sigma(z)\bigr) = \frac{-\,\sigma'(z)}{1 - \sigma(z)} = -\,\frac{\sigma(z)[1 - \sigma(z)]}{1 - \sigma(z)} = -\,\sigma(z).</div>
+<p>we can write the equation as:</p>
+<div class="language-math">\begin{aligned}
+\frac{\partial J}{\partial z} &amp;= -\frac{1 + y}{2}\,\Bigl[\,1 - \sigma(z)\Bigr] + \frac{1 - y}{2}\,\bigl[-\,\sigma(z)\bigr] \\
+&amp;= -\frac{1 + y}{2}\;\Bigl[\,1 - \sigma(z)\Bigr] + \frac{1 - y}{2}\;\sigma(z).
+\end{aligned}</div>
+<div class="language-math">\begin{aligned}
+\frac{\partial J}{\partial z} &amp;= -\frac{1 + y}{2} + \frac{1 + y}{2}\,\sigma(z) + \frac{1 - y}{2}\,\sigma(z) \\
+&amp;= -\frac{1 + y}{2} + \sigma(z)\,\Bigl[\,\frac{1 + y}{2} + \frac{1 - y}{2}\Bigr] \\
+&amp;= -\frac{1 + y}{2} + \sigma(z)\,\Bigl[\frac{(1 + y)+(1 - y)}{2}\Bigr] \\
+&amp;= -\frac{1 + y}{2} + \sigma(z)\,\Bigl[\frac{2}{2}\Bigr] \\
+&amp;= -\frac{1 + y}{2} + \sigma(z) \\
+&amp;= \boxed{\sigma(z) - \frac{1 + y}{2}}.
+\end{aligned}</div>
+<h3>Substituting into the Gradient</h3>
+<p>Using the chain rule:</p>
+<div class="language-math">\nabla_{\mathbf{w}} J(\mathbf{w}) = \left( \sigma(z) - \frac{1 + y}{2} \right) \mathbf{x}.</div>
+<p>Alternatively, we can write it in the &quot;negative&quot; form:</p>
+<div class="language-math">\nabla_{\mathbf{w}} J(\mathbf{w}) = -\,\mathbf{x}\,\Bigl[\frac{1 + y}{2} - \sigma(z)\Bigr].</div>
+<ul>
+<li>
+<p><strong>Original labels <span class="language-math">\{0,1\}</span></strong><br />
+The gradient is:</p>
+<div class="language-math">\nabla_{\mathbf{w}} J(\mathbf{w}) = -\,\mathbf{x}\,[y - \sigma(z)].</div>
+</li>
+<li>
+<p><strong>New labels <span class="language-math">\{-1,+1\}</span></strong><br />
+The gradient is:</p>
+<div class="language-math">
+    \nabla_{\mathbf{w}} J(\mathbf{w}) = \left[ \sigma(z) - \frac{1 + y}{2} \right]\,\mathbf{x}.  </div>
+    Here, <span class="language-math">\frac{1 + y}{2}</span> equals 1 when <span class="language-math">y = +1</span> and equals 0 when <span class="language-math">y = -1</span>.
+    
+    
+</li>
+</ul>
+<h1>Q6</h1>
+<ol start="6">
+<li>Consider the training for logistic regression model using LSE. Assume <span class="language-math">K = 2</span>, and the loss function is defined through the errors in probabilities as below.</li>
+</ol>
+<div class="language-math">J(\beta) = \sum_{i=1}^{M} \left[ I_1(y^{(i)}) \left( 1 - p_1(x^{(i)}) \right)^2 + I_2(y^{(i)}) \left( p_1(x^{(i)}) \right)^2 \right]</div>
+<p>where <span class="language-math">z = \beta^\top x, x_0 = 1</span>. Find the gradient of the loss function and compare with the MLE discussed in class.</p>
+<div class="language-math">K = 2 \quad\Longrightarrow\quad \text{class 1 or class 2}.</div>
+<p>We define indicator functions</p>
+<div class="language-math">I_1(y^{(i)})=
+\begin{cases}
+1 &amp; \text{if }y^{(i)}=\text{class 1},\\
+0 &amp; \text{otherwise},
+\end{cases}
+\qquad
+I_2(y^{(i)})=
+\begin{cases}
+1 &amp; \text{if }y^{(i)}=\text{class 2},\\
+0 &amp; \text{otherwise}.
+\end{cases}</div>
+<p>The model is logistic regression:</p>
+<ul>
+<li>
+<p>We write</p>
+<div class="language-math">z^{(i)} = \beta^\top x^{(i)}, 
+  \quad 
+  p_1\bigl(x^{(i)}\bigr) = \sigma\bigl(z^{(i)}\bigr) = \frac{1}{1+e^{-z^{(i)}}}.</div>
+</li>
+<li>
+<p>Here <span class="language-math">p_1(x^{(i)})</span> is the predicted probability that <span class="language-math">x^{(i)}</span> belongs to <strong>class 1</strong>.</p>
+</li>
+</ul>
+<p>In words:</p>
+<ul>
+<li>If the true label is class 1, the “error” term is <span class="language-math">\bigl(1 - p_1(x^{(i)})\bigr)^2</span>.</li>
+<li>If the true label is class 2, the “error” term is <span class="language-math">\bigl(p_1(x^{(i)})\bigr)^2</span>.</li>
+</ul>
+<p>Focus on the <span class="language-math">i</span>-th data point. Its contribution to <span class="language-math">J(\beta)</span> is:</p>
+<div class="language-math">J_i(\beta) 
+=\;
+I_1(y^{(i)})\;\bigl(1 - p_1^{(i)}\bigr)^2 
+\;+\;
+I_2(y^{(i)})\;\bigl(p_1^{(i)}\bigr)^2,</div>
+<p>where we set <span class="language-math">p_1^{(i)} := p_1\bigl(x^{(i)}\bigr) = \sigma\bigl(\beta^\top x^{(i)}\bigr).</span></p>
+<p>We will compute <span class="language-math">\nabla_{\beta} J_i(\beta)</span>. By the chain rule:</p>
+<ol>
+<li>
+<div class="language-math">\frac{\partial p_1^{(i)}}{\partial \beta} = \sigma'\bigl(\beta^\top x^{(i)}\bigr)\,x^{(i)} = p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}.</div>
+</li>
+<li>Hence,</li>
+</ol>
+<div class="language-math">\begin{aligned}
+\nabla_{\beta} \Bigl[\bigl(1 - p_1^{(i)}\bigr)^2\Bigr]
+&amp;= 
+2\bigl(1 - p_1^{(i)}\bigr)\,\nabla_{\beta}\bigl(1 - p_1^{(i)}\bigr)
+\;=\;
+2\bigl(1 - p_1^{(i)}\bigr)\,\bigl[-\,\nabla_{\beta} p_1^{(i)}\bigr]
+\\[4pt]
+&amp;= 
+-2\,\bigl(1 - p_1^{(i)}\bigr)\,p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}
+\;=\;
+-2\,p_1^{(i)}\,\bigl(1 - p_1^{(i)}\bigr)^2\,x^{(i)}.
+\\
+\nabla_{\beta} \Bigl[\bigl(p_1^{(i)}\bigr)^2\Bigr]
+&amp;=
+2\,p_1^{(i)}\,\nabla_{\beta} p_1^{(i)}
+=
+2\,p_1^{(i)}\,p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}
+=
+2\,\bigl(p_1^{(i)}\bigr)^2\,\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}.
+\end{aligned}</div>
+<p>Therefore,</p>
+<div class="language-math">\nabla_{\beta} J_i(\beta)
+=
+I_1\bigl(y^{(i)}\bigr)
+\bigl[-2\,p_1^{(i)}\,\bigl(1 - p_1^{(i)}\bigr)^2\,x^{(i)}\bigr]
+\;+\;
+I_2\bigl(y^{(i)}\bigr)
+\bigl[\,2\,\bigl(p_1^{(i)}\bigr)^2\,\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}\bigr].</div>
+<p>Factor out <span class="language-math">2\,p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}</span>:</p>
+<div class="language-math">\begin{aligned}
+\nabla_{\beta} J_i(\beta)
+&amp;=
+2\,p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)} 
+\Bigl[
+I_2\bigl(y^{(i)}\bigr)\,p_1^{(i)}
+\;-\;
+I_1\bigl(y^{(i)}\bigr)\,\bigl(1 - p_1^{(i)}\bigr)
+\Bigr]
+\\[6pt]
+&amp;=
+2\,p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,x^{(i)}
+\Bigl[
+-\,I_1\bigl(y^{(i)}\bigr)\,\bigl(1 - p_1^{(i)}\bigr)
+\;+\;
+I_2\bigl(y^{(i)}\bigr)\,p_1^{(i)}
+\Bigr].
+\end{aligned}</div>
+<p>Now notice:</p>
+<ul>
+<li>
+<p>If <span class="language-math">y^{(i)}=\text{class 1}</span>, then <span class="language-math">I_1(y^{(i)})=1</span>, <span class="language-math">I_2(y^{(i)})=0</span>. The bracket becomes:</p>
+<div class="language-math">-\,\bigl(1 - p_1^{(i)}\bigr) 
+\;=\; 
+p_1^{(i)} \;-\;1.</div>
+</li>
+<li>
+<p>If <span class="language-math">y^{(i)}=\text{class 2}</span>, then <span class="language-math">I_1(y^{(i)})=0</span>, <span class="language-math">I_2(y^{(i)})=1</span>. The bracket becomes:</p>
+<div class="language-math">p_1^{(i)}.</div>
+</li>
+</ul>
+<p>In fact, that bracket is exactly</p>
+<div class="language-math">p_1^{(i)} - I_1\bigl(y^{(i)}\bigr)</div>
+<p>in both cases. Therefore, a more compact final expression is:</p>
+<div class="language-math">\boxed{
+\nabla_{\beta} J_i(\beta)
+\;=\;
+2\,p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,
+\Bigl[
+p_1^{(i)} \;-\; I_1\bigl(y^{(i)}\bigr)
+\Bigr]
+\,x^{(i)}.
+}</div>
+<p>Summing over all <span class="language-math">i=1,\dots,M</span>,</p>
+<div class="language-math">\boxed{
+\nabla_{\beta} J(\beta)
+\;=\;
+\sum_{i=1}^M 
+\nabla_{\beta} J_i(\beta)
+\;=\;
+2\,\sum_{i=1}^M
+p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)\,\Bigl[p_1^{(i)} - I_1\bigl(y^{(i)}\bigr)\Bigr]\,x^{(i)}.
+}</div>
+<p>where <span class="language-math">p_1^{(i)} := \sigma\bigl(\beta^\top x^{(i)}\bigr)</span>.</p>
+<p>Comparison with MLE (Cross-Entropy) Gradient</p>
+<p>For <strong>logistic regression</strong> with the standard cross-entropy loss,</p>
+<div class="language-math">\text{(Cross-Entropy)} \quad
+J_{\text{CE}}(\beta)
+\;=\;
+-\,\sum_{i=1}^M
+\Bigl[
+I_1\bigl(y^{(i)}\bigr)\,\ln\bigl(p_1^{(i)}\bigr)
+\;+\;
+I_2\bigl(y^{(i)}\bigr)\,\ln\bigl(1 - p_1^{(i)})\bigr)
+\Bigr],</div>
+<p>the gradient is famously</p>
+<div class="language-math">\boxed{
+\nabla_{\beta} J_{\text{CE}}(\beta)
+=
+\sum_{i=1}^M
+\Bigl[
+p_1^{(i)} - I_1\bigl(y^{(i)}\bigr)
+\Bigr]\,
+x^{(i)}.
+}</div>
+<h2>Conclusion</h2>
+<ol>
+<li>
+<p><strong>Gradient for LSE Loss</strong></p>
+<div class="language-math">\nabla_{\beta} J(\beta)
+= 
+2 \sum_{i=1}^M 
+p_1^{(i)}\bigl(1 - p_1^{(i)}\bigr)
+\Bigl[
+  p_1^{(i)} \;-\; I_1(y^{(i)})
+\Bigr]
+x^{(i)}.</div>
+</li>
+<li>
+<p><strong>Gradient for MLE (Cross-Entropy) Loss</strong></p>
+<div class="language-math">\nabla_{\beta} J_{\text{CE}}(\beta)
+= 
+\sum_{i=1}^M 
+\Bigl[
+  p_1^{(i)} \;-\; I_1(y^{(i)})
+\Bigr]
+x^{(i)}.</div>
+</li>
+</ol>
+<h1>Q7</h1>
+<p>The following images are handwritten instances of the digits 0 and 1. The images are small, 8 pixels by 8 pixels, and each pixel contains a gray level from the range [0, 7].</p>
+<p><img src="https://wwang7.synology.me:8031/usr/uploads/2025/02/3336760807.png" alt="image.png" /></p>
+<p>Rather than use individual pixel values, which can lead to very high-dimensional feature vectors, a simpler way to represent images for use with regression models is to calculate a histogram for each image and use this as the feature vector instead. In this case, the histograms simply count the frequency of occurrence of each possible gray level in each image. The table that follows shows the histograms for a small dataset of 10 images split between examples of digits 0 and 1.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>GL-0</th>
+<th>GL-1</th>
+<th>GL-2</th>
+<th>GL-3</th>
+<th>GL-4</th>
+<th>GL-5</th>
+<th>GL-6</th>
+<th>GL-7</th>
+<th>DIGIT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>31</td>
+<td>3</td>
+<td>6</td>
+<td>2</td>
+<td>7</td>
+<td>5</td>
+<td>6</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>37</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>13</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>8</td>
+<td>7</td>
+<td>3</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>38</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+<td>14</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>31</td>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>32</td>
+<td>6</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>31</td>
+<td>3</td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>2</td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>31</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>5</td>
+<td>5</td>
+<td>11</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>38</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>38</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>9</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>A logistic regression model has been trained to classify digits as either 0 or 1. The weights in this model are as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Intercept</th>
+<th>GL-0</th>
+<th>GL-1</th>
+<th>GL-2</th>
+<th>GL-3</th>
+<th>GL-4</th>
+<th>GL-5</th>
+<th>GL-6</th>
+<th>GL-7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>w[0]</td>
+<td>w[1]</td>
+<td>w[2]</td>
+<td>w[3]</td>
+<td>w[4]</td>
+<td>w[5]</td>
+<td>w[6]</td>
+<td>w[7]</td>
+<td>w[8]</td>
+</tr>
+<tr>
+<td>0.309</td>
+<td>0.100</td>
+<td>-0.152</td>
+<td>-0.163</td>
+<td>0.191</td>
+<td>-0.631</td>
+<td>-0.716</td>
+<td>-0.478</td>
+<td>-0.171</td>
+</tr>
+</tbody>
+</table>
+<p>This model has been used to make predictions for the instances in the training set above. These predictions, and the related calculations required for calculating error and <span class="language-math">w[j]</span> error values are shown in the following table.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>σ(zi)</th>
+<th>yi</th>
+<th>error</th>
+<th>s.e.</th>
+<th>w[0]</th>
+<th>w[1]</th>
+<th>w[2]</th>
+<th>w[3]</th>
+<th>w[4]</th>
+<th>w[5]</th>
+<th>w[6]</th>
+<th>w[7]</th>
+<th>w[8]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.0001</td>
+<td>0</td>
+<td>-0.0001</td>
+<td>?</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>?</td>
+<td>1</td>
+<td>0.8586</td>
+<td>0.7373</td>
+<td>0.1042</td>
+<td>3.8562</td>
+<td>0.3127</td>
+<td>0.1042</td>
+<td>0.4169</td>
+<td>0.1042</td>
+<td>0.3127</td>
+<td>0.2084</td>
+<td>1.3549</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.0000</td>
+<td>0</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.0565</td>
+<td>1</td>
+<td>0.9435</td>
+<td>0.8902</td>
+<td>?</td>
+<td>1.9118</td>
+<td>0.1006</td>
+<td>0.1509</td>
+<td>0.0000</td>
+<td>0.0503</td>
+<td>0.0503</td>
+<td>0.2516</td>
+<td>0.7044</td>
+</tr>
+<tr>
+<td>4</td>
+<td>?</td>
+<td>0</td>
+<td>-0.0018</td>
+<td>0.0000</td>
+<td>-0.0001</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.0256</td>
+<td>1</td>
+<td>?</td>
+<td>0.9495</td>
+<td>0.0243</td>
+<td>0.7765</td>
+<td>0.1456</td>
+<td>0.0728</td>
+<td>0.0485</td>
+<td>0.0243</td>
+<td>0.0243</td>
+<td>0.1213</td>
+<td>0.3397</td>
+</tr>
+<tr>
+<td>6</td>
+<td>?</td>
+<td>0</td>
+<td>-0.0013</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.0045</td>
+<td>0</td>
+<td>?</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>-0.0006</td>
+<td>?</td>
+<td>-0.0001</td>
+<td>-0.0001</td>
+<td>-0.0000</td>
+<td>-0.0001</td>
+<td>-0.0001</td>
+<td>-0.0002</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.0209</td>
+<td>1</td>
+<td>0.9791</td>
+<td>?</td>
+<td>0.0200</td>
+<td>0.7598</td>
+<td>0.0800</td>
+<td>0.0800</td>
+<td>0.0400</td>
+<td>0.0400</td>
+<td>0.0800</td>
+<td>0.8000</td>
+<td>0.1600</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0.0292</td>
+<td>1</td>
+<td>0.9708</td>
+<td>0.9425</td>
+<td>0.0275</td>
+<td>1.0447</td>
+<td>0.0825</td>
+<td>0.0550</td>
+<td>0.0825</td>
+<td>0.1100</td>
+<td>0.1100</td>
+<td>0.0275</td>
+<td>0.2474</td>
+</tr>
+</tbody>
+</table>
+<p>In the table, the <span class="language-math">w[j]</span> errors are calculated as <span class="language-math">\frac{\partial L(w)}{\partial w[j]} = (\gamma_i - \sigma(z_i))\sigma(z_i)(1-\sigma(z_i))x_i[j]</span> which is the gradient for <span class="language-math">W[l]</span> estimated using least squared error (LSE) instead of MLE. <span class="language-math">x_i[j]</span> is the <span class="language-math">j^{th}</span> feature of the <span class="language-math">i^{th}</span> sample point.</p>
+<h2>a)</h2>
+<p>Some of the model predictions are missing in the preceding table (marked with a ?). Calculate these.</p>
+<p>ID = 1</p>
+<ul>
+<li><strong><span class="language-math"> y_1 = 1 </span></strong></li>
+<li><strong><span class="language-math"> \text{error}_1 = 0.8586 </span></strong></li>
+</ul>
+<p>Hence,</p>
+<div class="language-math">\sigma(z_1)
+= y_1 - \text{error}_1
+= 1 - 0.8586
+= 0.1414.</div>
+<p>ID = 4</p>
+<ul>
+<li><strong><span class="language-math"> y_4 = 0 </span></strong></li>
+<li><strong><span class="language-math"> \text{error}_4 = -0.0018 </span></strong></li>
+</ul>
+<p>Hence,</p>
+<div class="language-math">\sigma(z_4)
+= y_4 - \text{error}_4
+= 0 - (-0.0018)
+= 0.0018.</div>
+<p>ID = 6</p>
+<ul>
+<li><strong><span class="language-math"> y_6 = 0 </span></strong></li>
+<li><strong><span class="language-math"> \text{error}_6 = -0.0013 </span></strong></li>
+</ul>
+<p>Hence,</p>
+<div class="language-math">\sigma(z_6)
+= y_6 - \text{error}_6
+= 0 - (-0.0013)
+= 0.0013.</div>
+<p>Therefore, the three missing model predictions (<span class="language-math">\sigma(z_i)</span> values) are:</p>
+<ul>
+<li><strong>ID 1</strong>: <span class="language-math">\sigma(z_1) = 0.1414</span></li>
+<li><strong>ID 4</strong>: <span class="language-math">\sigma(z_4) = 0.0018</span></li>
+<li><strong>ID 6</strong>: <span class="language-math">\sigma(z_6) = 0.0013</span>.</li>
+</ul>
+<h2>b)</h2>
+<p>Some of the Error and Squared Error values are missing in the preceding table (marked with a ?). Calculate these values.</p>
+<p>ID = 0</p>
+<p>Given:</p>
+<ul>
+<li><span class="language-math">\sigma(z_0) = 0.0001</span></li>
+<li><span class="language-math">y_0 = 0</span></li>
+<li><span class="language-math">\text{error}_0 = -0.0001</span> (already provided in the table)</li>
+<li><span class="language-math">\text{s.e.}_0 = ?</span></li>
+</ul>
+<p>Thus:</p>
+<div class="language-math">\text{s.e.}_0
+\;=\;
+(-0.0001)^2
+\;=\;
+0.00000001
+\;\approx\;
+0.0000
+\quad
+\text{(rounded to four decimal places)}</div>
+<p>Hence the missing <strong>s.e.</strong> for ID=0 is <strong>0.0000</strong>.</p>
+<p>ID = 5</p>
+<p>Given:</p>
+<ul>
+<li><span class="language-math">\sigma(z_5) = 0.0256</span></li>
+<li><span class="language-math">y_5 = 1</span></li>
+<li><span class="language-math">\text{error}_0 = ?</span> (already provided in the table)</li>
+<li><span class="language-math">\text{s.e.}_0 = 0.9495</span></li>
+</ul>
+<p>Thus:</p>
+<div class="language-math">\text{error}_5
+\;=\;
+y_5 - \sigma(z_5)
+\;=\;
+1 - 0.0256
+\;=\;
+0.9744.</div>
+<p>Hence the missing <strong>error</strong> for ID=5 is <strong>0.9744</strong>.</p>
+<p>ID = 7</p>
+<p>Given:</p>
+<ul>
+<li><span class="language-math">\sigma(z_7) = 0.0045</span></li>
+<li><span class="language-math">y_7 = 0</span></li>
+<li><span class="language-math">\text{error}_7 = ?</span></li>
+<li><span class="language-math">\text{s.e.}_7 = ?</span></li>
+</ul>
+<div class="language-math">\text{error}_7
+\;=\;
+y_7 - \sigma(z_7)
+\;=\;
+0 - 0.0045
+\;=\;
+-0.0045.</div>
+<p>Hence the missing values for ID=7 are <strong>error = -0.0045</strong>.</p>
+<p>ID = 8</p>
+<p>Given:</p>
+<ul>
+<li><span class="language-math">\sigma(z_8) = 0.0209</span></li>
+<li><span class="language-math">y_8 = 1</span></li>
+<li><span class="language-math">\text{error}_8 = 0.9791</span> (already in the table)</li>
+<li><span class="language-math">\text{s.e.}_8 = ?</span></li>
+</ul>
+<div class="language-math">\text{s.e.}_8
+\;=\;
+(0.9791)^2
+\;=\;
+0.95864881
+\;\approx\;
+0.9586
+\quad
+\text{(rounded to four decimal places).}</div>
+<p>Hence the missing <strong>s.e.</strong> for ID=8 is <strong>0.9586</strong>.</p>
+<p>Final Answers the missing values:</p>
+<ul>
+<li><strong>ID 0</strong>:<br />
+<span class="language-math">\text{s.e.} = 0.0000</span></li>
+<li><strong>ID 5</strong>:<br />
+<span class="language-math">\text{error} = 0.9744</span></li>
+<li><strong>ID 7</strong>:<br />
+<span class="language-math">\text{error} = -0.0045</span></li>
+<li><strong>ID 8</strong>:<br />
+<span class="language-math">\text{s.e.} = 0.9586</span></li>
+</ul>
+<h2>c)</h2>
+<p>Some of the <span class="language-math">w[j]</span> error values are missing in the preceding table (marked with a ?). Calculate these.</p>
+<p>The <strong><span class="language-math">w[j]</span> error</strong> for sample <span class="language-math">i</span>:</p>
+<div class="language-math">\frac{\partial L(w)}{\partial w[j]}
+= (\gamma_i - \sigma(z_i)) \;\sigma(z_i)\bigl(1 - \sigma(z_i)\bigr)\; x_i[j].</div>
+<ul>
+<li><span class="language-math"> \gamma_i </span> is the true label.</li>
+<li><span class="language-math"> \sigma(z_i) </span> is the model prediction.</li>
+<li><span class="language-math"> x_i[j] </span> is the feature value.</li>
+<li><span class="language-math"> w[0] </span> is the intercept (<span class="language-math"> x_i[0] = 1 </span>).</li>
+</ul>
+<h3><strong>ID = 2, <span class="language-math">w[8]</span> error</strong></h3>
+<ul>
+<li><span class="language-math"> \sigma(z_2) = 0.0000 </span>, <span class="language-math"> \gamma_2 = 0</span></li>
+<li><span class="language-math"> \gamma_2 - \sigma(z_2) = 0 </span></li>
+<li><span class="language-math"> \sigma(z_2)(1 - \sigma(z_2)) = 0 </span></li>
+</ul>
+<div class="language-math">(\gamma_2 - \sigma(z_2))\,\sigma(z_2)(1-\sigma(z_2))\,x_2[8] = 0.0 \times 0.0 \times (\dots) = 0.0.</div>
+<div class="language-math">\boxed{w[8]\text{ error for ID=2} = 0.0000.}</div>
+<h3><strong>ID = 3, <span class="language-math">w[0]</span> error</strong></h3>
+<ul>
+<li><span class="language-math"> \sigma(z_3) = 0.0565 </span>, <span class="language-math"> \gamma_3 = 1 </span></li>
+<li><span class="language-math"> \gamma_3 - \sigma(z_3) = 0.9435 </span></li>
+<li><span class="language-math"> \sigma(z_3)(1 - \sigma(z_3)) \approx 0.0533 </span></li>
+</ul>
+<div class="language-math">\frac{\partial L}{\partial w[0]}
+= (0.9435) \times (0.0533) \times (1)
+\approx 0.0503.</div>
+<div class="language-math">\boxed{w[0]\text{ error for ID=3} = 0.0503.}</div>
+<h3><strong>ID = 7, <span class="language-math">w[2]</span> error</strong></h3>
+<ul>
+<li><span class="language-math"> \sigma(z_7) = 0.0045 </span>, <span class="language-math"> \gamma_7 = 0 </span></li>
+<li><span class="language-math"> \gamma_7 - \sigma(z_7) = -0.0045 </span></li>
+<li><span class="language-math"> \sigma(z_7)(1-\sigma(z_7)) \approx 0.00448 </span></li>
+</ul>
+<div class="language-math">(\gamma_7 - \sigma(z_7))\;\sigma(z_7)(1-\sigma(z_7))
+= (-0.0045) \times 0.00448
+\approx -0.00002016.</div>
+<div class="language-math">\frac{\partial L}{\partial w[0]} = -0.00002016 \times 1 = -0.00002016.</div>
+<p>Rounded: <strong>-0.0000</strong>.</p>
+<div class="language-math">\boxed{w[0]\text{ error for ID=7} = -0.0000.}</div>
+<p><strong>Final Missing (w[j]) Errors</strong></p>
+<ul>
+<li><strong>ID 2, (w[8])</strong> = 0.0000</li>
+<li><strong>ID 3, (w[0])</strong> = 0.0503</li>
+<li><strong>ID 7, (w[2])</strong> = -0.0000</li>
+</ul>
+<h2>d)</h2>
+<p>Calculate a new set of weights for this model using a learning rate of 0.01 with LSE.</p>
+<p>New <span class="language-math">w[j]</span> error</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>σ(zi)</th>
+<th>yi</th>
+<th>error</th>
+<th>s.e.</th>
+<th>w[0]</th>
+<th>w[1]</th>
+<th>w[2]</th>
+<th>w[3]</th>
+<th>w[4]</th>
+<th>w[5]</th>
+<th>w[6]</th>
+<th>w[7]</th>
+<th>w[8]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.0001</td>
+<td>0</td>
+<td>-0.0001</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.1414</td>
+<td>1</td>
+<td>0.8586</td>
+<td>0.7373</td>
+<td>0.1042</td>
+<td>3.8562</td>
+<td>0.3127</td>
+<td>0.1042</td>
+<td>0.4169</td>
+<td>0.1042</td>
+<td>0.3127</td>
+<td>0.2084</td>
+<td>1.3549</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.0000</td>
+<td>0</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.0565</td>
+<td>1</td>
+<td>0.9435</td>
+<td>0.8902</td>
+<td>0.0503</td>
+<td>1.9118</td>
+<td>0.1006</td>
+<td>0.1509</td>
+<td>0.0000</td>
+<td>0.0503</td>
+<td>0.0503</td>
+<td>0.2516</td>
+<td>0.7044</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.0018</td>
+<td>0</td>
+<td>-0.0018</td>
+<td>0.0000</td>
+<td>-0.0001</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.0256</td>
+<td>1</td>
+<td>0.9744</td>
+<td>0.9495</td>
+<td>0.0243</td>
+<td>0.7765</td>
+<td>0.1456</td>
+<td>0.0728</td>
+<td>0.0485</td>
+<td>0.0243</td>
+<td>0.0243</td>
+<td>0.1213</td>
+<td>0.3397</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.0013</td>
+<td>0</td>
+<td>-0.0013</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>0.0000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.0045</td>
+<td>0</td>
+<td>-0.0045</td>
+<td>0.0000</td>
+<td>0.0000</td>
+<td>-0.0006</td>
+<td>-0.0000</td>
+<td>-0.0001</td>
+<td>-0.0001</td>
+<td>-0.0000</td>
+<td>-0.0001</td>
+<td>-0.0001</td>
+<td>-0.0002</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.0209</td>
+<td>1</td>
+<td>0.9791</td>
+<td>0.9586</td>
+<td>0.0200</td>
+<td>0.7598</td>
+<td>0.0800</td>
+<td>0.0800</td>
+<td>0.0400</td>
+<td>0.0400</td>
+<td>0.0800</td>
+<td>0.8000</td>
+<td>0.1600</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0.0292</td>
+<td>1</td>
+<td>0.9708</td>
+<td>0.9425</td>
+<td>0.0275</td>
+<td>1.0447</td>
+<td>0.0825</td>
+<td>0.0550</td>
+<td>0.0825</td>
+<td>0.1100</td>
+<td>0.1100</td>
+<td>0.0275</td>
+<td>0.2474</td>
+</tr>
+</tbody>
+</table>
+<p>A single GD update with learning rate <span class="language-math"> \alpha=0.01 </span>:</p>
+<div class="language-math">w[j] \;\leftarrow\; w[j] \;-\; \alpha\,G_j 
+\;=\;
+w[j] \;-\; 0.01 \times G_j.</div>
+<ol>
+<li>
+<p><strong><span class="language-math">w[0]</span></strong>:</p>
+<div class="language-math">0.309 - 0.01 \times 0.2262 = 0.309 - 0.002262 \approx 0.3067.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[1]</span></strong>:</p>
+<div class="language-math">0.100 - 0.01 \times 8.3484 = 0.100 - 0.083484 \approx 0.0165.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[2]</span></strong>:</p>
+<div class="language-math">-0.152 - 0.01 \times 0.7214 = -0.152 - 0.007214 \approx -0.1592.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[3]</span></strong>:</p>
+<div class="language-math">-0.163 - 0.01 \times 0.4628 = -0.163 - 0.004628 \approx -0.1676.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[4]</span></strong>:</p>
+<div class="language-math">0.191 - 0.01 \times 0.5878 = 0.191 - 0.005878 \approx 0.1851.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[5]</span></strong>:</p>
+<div class="language-math">-0.631 - 0.01 \times 0.3288 = -0.631 - 0.003288 \approx -0.6343.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[6]</span></strong>:</p>
+<div class="language-math">-0.716 - 0.01 \times 0.5772 = -0.716 - 0.005772 \approx -0.7218.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[7]</span></strong>:</p>
+<div class="language-math">-0.478 - 0.01 \times 1.4087 = -0.478 - 0.014087 \approx -0.4921.</div>
+</li>
+<li>
+<p><strong><span class="language-math">w[8]</span></strong>:</p>
+<div class="language-math">-0.171 - 0.01 \times 2.8062 = -0.171 - 0.028062 \approx -0.1991.</div>
+</li>
+</ol>
+<p>Final Updated Weights</p>
+<table>
+<thead>
+<tr>
+<th><span class="language-math">w[0]</span></th>
+<th><span class="language-math">w[1]</span></th>
+<th><span class="language-math">w[2]</span></th>
+<th><span class="language-math">w[3]</span></th>
+<th><span class="language-math">w[4]</span></th>
+<th><span class="language-math">w[5]</span></th>
+<th><span class="language-math">w[6]</span></th>
+<th><span class="language-math">w[7]</span></th>
+<th><span class="language-math">w[8]</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.3067</td>
+<td>0.0165</td>
+<td>-0.1592</td>
+<td>-0.1676</td>
+<td>0.1851</td>
+<td>-0.6343</td>
+<td>-0.7218</td>
+<td>-0.4921</td>
+<td>-0.1991</td>
+</tr>
+</tbody>
+</table>
+<h2>e)</h2>
+<p>The following table shows handwritten examples of the digits 7 and 8 and their corresponding histogram values.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>GL-0</th>
+<th>GL-1</th>
+<th>GL-2</th>
+<th>GL-3</th>
+<th>GL-4</th>
+<th>GL-5</th>
+<th>GL-6</th>
+<th>GL-7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="https://wwang7.synology.me:8031/usr/uploads/2025/02/3558083896.png" alt="image.png" /></td>
+<td>35</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td><img src="https://wwang7.synology.me:8031/usr/uploads/2025/02/3309629696.png" alt="image.png" /></td>
+<td>30</td>
+<td>6</td>
+<td>2</td>
+<td>0</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<h3>i</h3>
+<p>Calculate the output of the model (using the updated weights calculated in the previous part) for these two instances.</p>
+<div class="language-math">z \;=\; w[0]\cdot 1 \;+\; w[1]\cdot \text{GL-0} \;+\; \dots \;+\; w[8]\cdot \text{GL-7},</div>
+<div class="language-math">\sigma(z) \;=\; \frac{1}{1 + e^{-z}}.</div>
+<p>For the digit “7”</p>
+<p>The histogram is:</p>
+<table>
+<thead>
+<tr>
+<th>GL-0</th>
+<th>GL-1</th>
+<th>GL-2</th>
+<th>GL-3</th>
+<th>GL-4</th>
+<th>GL-5</th>
+<th>GL-6</th>
+<th>GL-7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>35</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>Compute <span class="language-math">z_7</span>:</p>
+<div class="language-math">\begin{aligned}
+z_7 
+&amp;= w[0]\cdot 1 
+   + w[1]\cdot 35
+   + w[2]\cdot 1 
+   + w[3]\cdot 5 
+   + w[4]\cdot 4 
+   + w[5]\cdot 5 
+   + w[6]\cdot 2 
+   + w[7]\cdot 4 
+   + w[8]\cdot 8 \\[6pt]
+&amp;= 0.3067
+   + (0.0165)(35)
+   + (-0.1592)(1)
+   + (-0.1676)(5)
+   + (0.1851)(4)
+   + (-0.6343)(5)
+   + (-0.7218)(2)
+   + (-0.4921)(4)
+   + (-0.1991)(8).\\
+\end{aligned}
+\\
+z_7 \approx -7.5489
+\\
+\sigma(z_7) 
+= \frac{1}{1+e^{-(-7.5489)}}
+= \frac{1}{1+e^{7.5489}}
+\;\approx\; 0.00053.</div>
+<p>For the digit “8”</p>
+<p>The histogram is:</p>
+<table>
+<thead>
+<tr>
+<th>GL-0</th>
+<th>GL-1</th>
+<th>GL-2</th>
+<th>GL-3</th>
+<th>GL-4</th>
+<th>GL-5</th>
+<th>GL-6</th>
+<th>GL-7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>6</td>
+<td>2</td>
+<td>0</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<p>Compute <span class="language-math">z_8</span>:</p>
+<div class="language-math">\begin{aligned}
+z_8 
+&amp;= w[0]\cdot 1
+   + w[1]\cdot 30
+   + w[2]\cdot 6
+   + w[3]\cdot 2
+   + w[4]\cdot 0
+   + w[5]\cdot 5
+   + w[6]\cdot 4
+   + w[7]\cdot 4
+   + w[8]\cdot 13\\[6pt]
+&amp;= 0.3067
+   + (0.0165)(30)
+   + (-0.1592)(6)
+   + (-0.1676)(2)
+   + (0.1851)(0)
+   + (-0.6343)(5)
+   + (-0.7218)(4)
+   + (-0.4921)(4)
+   + (-0.1991)(13). 
+\end{aligned}
+\\
+z_8 \approx -11.1041.
+\\
+\sigma(z_8)
+= \frac{1}{1 + e^{11.1041}}
+\;\approx\;
+0.000015.</div>
+<h3>ii</h3>
+<p>Comment on the appropriateness of these outputs.</p>
+<p>Using the updated logistic‐regression weights, both new images produce very negative (z)-values, hence very small sigmoid outputs:</p>
+<ul>
+<li><strong>Predicted probability for “7”</strong> <span class="language-math">\approx 0.00053</span>.</li>
+<li><strong>Predicted probability for “8”</strong> <span class="language-math">\approx 0.000015</span>.</li>
+</ul>
+<p>In other words, the model (after that single gradient‐descent step) strongly classifies both samples as closer to the “digit 0” class rather than “digit 1.”</p>
+<h2>f)</h2>
+<p>Now calculate new weights using MLE and one sample point ID = 0 only instead of step (d) and repeat step (e). Use the same learning rate.</p>
+<div class="language-math">\begin{aligned}
+\frac{\partial L}{\partial w[0]} 
+&amp;=\; 0.0001\times1
+\,=\,0.0001,\\
+\frac{\partial L}{\partial w[1]} 
+&amp;=\; 0.0001\times31
+\,=\,0.0031,\\
+\frac{\partial L}{\partial w[2]} 
+&amp;=\; 0.0001\times3
+\,=\,0.0003,\\
+\frac{\partial L}{\partial w[3]} 
+&amp;=\; 0.0001\times6
+\,=\,0.0006,\\
+\frac{\partial L}{\partial w[4]} 
+&amp;=\; 0.0001\times2
+\,=\,0.0002,\\
+\frac{\partial L}{\partial w[5]} 
+&amp;=\; 0.0001\times7
+\,=\,0.0007,\\
+\frac{\partial L}{\partial w[6]} 
+&amp;=\; 0.0001\times5
+\,=\,0.0005,\\
+\frac{\partial L}{\partial w[7]} 
+&amp;=\; 0.0001\times6
+\,=\,0.0006,\\
+\frac{\partial L}{\partial w[8]} 
+&amp;=\; 0.0001\times4
+\,=\,0.0004.
+\end{aligned}</div>
+<div class="language-math">\begin{aligned}
+w[0] &amp;\approx 0.309 - 0.01 \times 0.0001 = 0.309 - 0.000001 = 0.308999 \approx 0.3090,\\
+w[1] &amp;\approx 0.100 - 0.01 \times 0.0031 = 0.100 - 0.000031 = 0.099969 \approx 0.1000,\\
+w[2] &amp;\approx -0.152 - 0.01 \times 0.0003 = -0.152003 \approx -0.1520,\\
+w[3] &amp;\approx -0.163 - 0.01 \times 0.0006 = -0.163006 \approx -0.1630,\\
+w[4] &amp;\approx 0.191 - 0.01 \times 0.0002 = 0.190998 \approx 0.1910,\\
+w[5] &amp;\approx -0.631 - 0.01 \times 0.0007 = -0.631007 \approx -0.6310,\\
+w[6] &amp;\approx -0.716 - 0.01 \times 0.0005 = -0.716005 \approx -0.7160,\\
+w[7] &amp;\approx -0.478 - 0.01 \times 0.0006 = -0.478006 \approx -0.4780,\\
+w[8] &amp;\approx -0.171 - 0.01 \times 0.0004 = -0.171004 \approx -0.1710.\\
+\end{aligned}</div>
+<p>Digit “7”</p>
+<p>Histogram: <span class="language-math">\mathrm{GL{-}0}=35,\,\mathrm{GL{-}1}=1,\,\mathrm{GL{-}2}=5,\,\mathrm{GL{-}3}=4,\,\mathrm{GL{-}4}=5,\,\mathrm{GL{-}5}=2,\,\mathrm{GL{-}6}=4,\,\mathrm{GL{-}7}=8.</span></p>
+<p>Using the (slightly) updated weights (w^{\text{new}}[j]) (to 6 decimals for accuracy), we get</p>
+<div class="language-math">\begin{aligned}
+z_{7}
+&amp;\;=\;0.308999 
+ \;+\; (0.099969)\times35 
+ \;+\;(-0.152003)\times1 
+ \;+\;(-0.163006)\times5 
+ \;+\;(0.190998)\times4 
+ \;+\;(-0.631007)\times5 
+ \;+\;(-0.716005)\times2 
+ \;+\;(-0.478006)\times4 
+ \;+\;(-0.171004)\times8\\
+&amp;\;\approx\;-4.2621.
+\end{aligned}
+\\
+\sigma(z_7)
+\;=\;
+\frac{1}{1+e^{-(-4.2621)}}
+\;=\;
+\frac{1}{1 + e^{4.2621}}
+\;\approx\;
+0.014.</div>
+<p>Digit “8”</p>
+<p>Histogram: <span class="language-math">\mathrm{GL{-}0}=30,\,\mathrm{GL{-}1}=6,\,\mathrm{GL{-}2}=2,\,\mathrm{GL{-}3}=0,\,\mathrm{GL{-}4}=5,\,\mathrm{GL{-}5}=4,\,\mathrm{GL{-}6}=4,\,\mathrm{GL{-}7}=13.</span></p>
+<p>Similarly,</p>
+<div class="language-math">\begin{aligned}
+z_{8}
+&amp;=\;0.308999
+ + (0.099969)\times30
+ + (-0.152003)\times6
+ + (-0.163006)\times2
+ + (0.190998)\times0
+ + (-0.631007)\times5
+ + (-0.716005)\times4
+ + (-0.478006)\times4
+ + (-0.171004)\times13\\
+&amp;\approx\;-8.0840.
+\end{aligned}
+\\
+\sigma(z_8)
+\;=\;
+\frac{1}{1 + e^{8.0840}}
+\;\approx\;0.0003.</div>
+<h2>Conclution</h2>
+<p>Because the update from a single almost‐correct example <span class="language-math">(y_0=0,\sigma(z_0)=0.0001)</span> is vanishingly small,</p>
+<ul>
+<li><strong>all new weights remain nearly the same</strong> as before (to four decimals).</li>
+<li>Consequently, the new model outputs for the “7” and “8” digits are still very close to zero—about 1.4% for the “7” and 0.03% for the “8.”</li>
+</ul>
+<p>Both are strongly classified as “digit 0” in this scenario</p>
+</div>
+<script>
+    const previewElement = document.getElementById('preview')
+    Vditor.setContentTheme('light', 'https://unpkg.com/vditor@3.9.4/dist/css/content-theme');
+    Vditor.codeRender(previewElement);
+    Vditor.highlightRender({"enable":true,"lineNumber":true,"defaultLang":"","style":"monokai"}, previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4');
+    Vditor.mathRender(previewElement, {
+        cdn: 'https://cdn.jsdelivr.net/npm/vditor@3.9.4',
+        math: {"engine":"MathJax","inlineDigit":true,"macros":{"bf":"{\\boldsymbol f}","bu":"{\\boldsymbol u}","bv":"{\\boldsymbol v}","bw":"{\\boldsymbol w}"}},
+    });
+    Vditor.mermaidRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4', 'classic');
+    Vditor.markmapRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4', 'classic');
+    Vditor.flowchartRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4');
+    Vditor.graphvizRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4');
+    Vditor.chartRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4', 'classic');
+    Vditor.mindmapRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4', 'classic');
+    Vditor.abcRender(previewElement, 'https://cdn.jsdelivr.net/npm/vditor@3.9.4');
+    Vditor.mediaRender(previewElement);
+    Vditor.speechRender(previewElement);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/vditor@3.9.4/dist/js/icons/material.js"></script></body></html>

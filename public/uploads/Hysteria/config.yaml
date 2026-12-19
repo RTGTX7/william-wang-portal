@@ -1,0 +1,29 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies:
+  - name: 加拿大节点 Hysteria2
+    type: hysteria2
+    server: vpn.bbmi.me
+    port: 8443
+
+    password: "8NbvdFUH4opj7trbK86Ik9PAhGbeYCBCImRG3NyoI5w="
+
+    sni: vpn.bbmi.me
+
+    obfs: salamander
+    obfs-password: "+86fRQOmydcArwFGZrn7UT5+im0yXuU8JlyLoFlfDeQ="
+
+    skip-cert-verify: false
+
+proxy-groups:
+  - name: 🚀 代理模式
+    type: select
+    proxies:
+      - 加拿大节点 Hysteria2
+      - DIRECT
+
+rules:
+  - MATCH,🚀 代理模式

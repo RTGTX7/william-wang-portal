@@ -1,3 +1,7 @@
+/* postcss-import merges main.css so @apply can resolve the custom
+   component classes (.link, .btn-regular-dark, .expand-animation). */
+@import "./main.css";
+
 .custom-md {
     h1 {
         @apply text-3xl;

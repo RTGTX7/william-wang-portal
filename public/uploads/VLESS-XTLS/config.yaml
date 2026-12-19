@@ -1,0 +1,46 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies:
+  - name: 加拿大节点 XTLS-Tunnel
+    type: vless
+    server: vpn.bbmi.me
+    port: 2053
+    uuid: 3a88340a-d74f-4df4-a8e2-b3a57b2b4d72
+
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+
+    sni: vpn.bbmi.me
+    alpn:
+      - h2
+      - http/1.1
+
+    fp: chrome
+    udp: true
+    skip-cert-verify: false
+
+proxy-groups:
+  - name: 🚀 代理模式
+    type: select
+    proxies:
+      - 加拿大节点 XTLS-Tunnel
+      - DIRECT
+
+rules:
+  # 私有地址
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT
+
+  # 中国网站
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+
+  # 广告
+  - GEOSITE,category-ads-all,REJECT
+
+  # 其他全部代理
+  - MATCH,🚀 代理模式 

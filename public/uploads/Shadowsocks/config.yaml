@@ -1,0 +1,14 @@
+mixed-port: 7890
+allow-lan: true
+mode: global
+
+proxies:
+  - name: CA-HOME
+    type: ss
+    server: wwang7.synology.me
+    port: 8388
+    cipher: chacha20-ietf-poly1305
+    password: "9175"
+
+rules:
+  - MATCH,GLOBAL

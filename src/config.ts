@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Personal Portal",
 	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
-		hue: 211, // Apple Blue — single accent of the Titanium Silver system
+		hue: 255, // Apple Blue — single accent of the Titanium Silver system
 		fixed: true, // Hide the theme color picker for visitors
 	},
 	banner: {
@@ -42,10 +42,6 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		{
-			name: "Blog",
-			url: "/blog/",
-		},
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
@@ -58,25 +54,18 @@ export const navBarConfig: NavBarConfig = {
 
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/demo-avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
-	name: "Lorem Ipsum",
-	bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+	name: "William Wang",
+	bio: "Researcher · Engineer · AI Enthusiast — exploring the intersection of AI, ML and intelligent systems.",
 	links: [
-		{
-			name: "Twitter",
-			icon: "fa6-brands:twitter", // Visit https://icones.js.org/ for icon codes
-			// You will need to install the corresponding icon set if it's not already included
-			// `pnpm add @iconify-json/<icon-set-name>`
-			url: "https://twitter.com",
-		},
-		{
-			name: "Steam",
-			icon: "fa6-brands:steam",
-			url: "https://store.steampowered.com",
-		},
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
-			url: "https://github.com/saicaca/fuwari",
+			url: "https://github.com/RTGTX7",
+		},
+		{
+			name: "Email",
+			icon: "fa6-solid:envelope",
+			url: "mailto:william@example.com",
 		},
 	],
 };
