@@ -1,0 +1,33 @@
+---
+import BackToTop from "@components/control/BackToTop.astro";
+import Footer from "@components/Footer.astro";
+import Layout from "@layouts/Layout.astro";
+import Navbar from "@components/Navbar.astro";
+import PortalDashboard from "@components/portal/PortalDashboard.astro";
+import PortalInfo from "@components/portal/PortalInfo.astro";
+import PortalNav from "@components/portal/PortalNav.astro";
+---
+
+<Layout>
+  <div
+    id="top-row"
+    class="relative z-50 mx-auto max-w-[var(--page-width)] px-0 md:px-4"
+  >
+    <div id="navbar-wrapper" class="pointer-events-auto sticky top-0">
+      <Navbar />
+    </div>
+  </div>
+
+  <main class="mx-auto w-full max-w-[1500px] px-4 pb-20 pt-4 sm:px-6">
+    <div
+      class="grid grid-cols-1 gap-4 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)_280px]"
+    >
+      <PortalNav />
+      <PortalDashboard />
+      <PortalInfo />
+    </div>
+  </main>
+
+  <Footer />
+  <BackToTop client:idle />
+</Layout>

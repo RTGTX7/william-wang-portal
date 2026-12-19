@@ -1,0 +1,72 @@
+---
+import { CATEGORIES, DEFAULT_LINKS } from "@/data/links";
+import { hueOf } from "@/data/portal";
+
+const favs = DEFAULT_LINKS.filter((l) => l.fav);
+---
+
+<aside class="flex min-w-0 flex-col gap-4">
+  <div class="card-base p-4">
+    <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+      Pinned
+    </div>
+    <ul class="flex flex-col gap-1">
+      {favs.map((l) => (
+        <li>
+          <a
+            href={l.url}
+            class="flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition hover:bg-black/5 dark:hover:bg-white/10"
+          >
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-lg text-[0.7rem] font-bold text-white"
+              style={`background: oklch(0.62 0.14 ${hueOf(l.id)})`}
+            >
+              {l.name[0]}
+            </span>
+            <span class="min-w-0 flex-1 truncate text-sm font-medium text-black/75 dark:text-white/85">
+              {l.name}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {CATEGORIES.map((cat) => {
+    const items = DEFAULT_LINKS.filter((l) => l.cat === cat);
+    if (!items.length) return null;
+    return (
+      <div class="card-base p-4">
+        <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+          {cat}
+        </div>
+        <ul class="flex flex-col gap-1">
+          {items.map((l) => (
+            <li>
+              <a
+                href={l.url}
+                class="flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition hover:bg-black/5 dark:hover:bg-white/10"
+                title={l.desc}
+              >
+                <span
+                  class="grid size-7 shrink-0 place-items-center rounded-lg text-[0.7rem] font-bold text-white"
+                  style={`background: oklch(0.62 0.14 ${hueOf(l.id)})`}
+                >
+                  {l.name[0]}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-sm font-medium text-black/75 dark:text-white/85">
+                    {l.name}
+                  </span>
+                  <span class="block truncate text-[0.65rem] text-black/45 dark:text-white/45">
+                    {l.desc}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+</aside>
