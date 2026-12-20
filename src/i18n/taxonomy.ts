@@ -35,12 +35,35 @@ const TAG_MAP: Record<string, { en: string; zh: string }> = {
 	cuda: { en: "CUDA", zh: "CUDA" },
 	pytorch: { en: "PyTorch", zh: "PyTorch" },
 	astro: { en: "Astro", zh: "Astro" },
+	music: { en: "Music", zh: "音乐" },
+	音乐: { en: "Music", zh: "音乐" },
+	作业: { en: "Homework", zh: "作业" },
+	动漫: { en: "Anime", zh: "动漫" },
+	后期: { en: "Post-production", zh: "后期" },
+	天文: { en: "Astronomy", zh: "天文" },
+	技术: { en: "Tech", zh: "技术" },
+	来自深渊: { en: "Made in Abyss", zh: "来自深渊" },
+	网易云破解计划: { en: "NetEase Cloud Unlocking", zh: "网易云破解计划" },
+	计划: { en: "Plans", zh: "计划" },
 };
 
 export function tagDisplay(tag: string, lang: Lang): string {
 	const key = tag.trim().toLowerCase();
 	const entry = TAG_MAP[key];
 	return entry ? entry[lang] : tag.trim();
+}
+
+/** Collapse tags that share a display name in the given language (e.g. music + 音乐 -> one chip). */
+export function dedupeTagsByDisplay(tags: string[], lang: Lang): string[] {
+	const seen = new Set<string>();
+	const out: string[] = [];
+	for (const tag of tags) {
+		const d = tagDisplay(tag, lang).toLowerCase();
+		if (seen.has(d)) continue;
+		seen.add(d);
+		out.push(tag);
+	}
+	return out;
 }
 
 /** Nav link display names (config holds raw names; here they become locale keys). */

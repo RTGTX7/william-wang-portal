@@ -3,7 +3,7 @@ import { onMount } from "svelte";
 
 import I18nKey from "../i18n/i18nKey";
 import { i18n, t } from "../i18n/translation";
-import { tagDisplay } from "../i18n/taxonomy";
+import { tagDisplay, dedupeTagsByDisplay } from "../i18n/taxonomy";
 import { getPostUrlBySlug } from "../utils/url-utils";
 
 export let lang: "en" | "zh" = "en";
@@ -40,7 +40,7 @@ function formatDate(date: Date) {
 }
 
 function formatTag(tagList: string[]) {
-	return tagList.map((tg) => `#${tagDisplay(tg, lang)}`).join(" ");
+	return dedupeTagsByDisplay(tagList, lang).map((tg) => `#${tagDisplay(tg, lang)}`).join(" ");
 }
 
 onMount(async () => {

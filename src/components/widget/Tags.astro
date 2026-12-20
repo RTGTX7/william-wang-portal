@@ -6,6 +6,7 @@ import { i18n, t, tFmt } from "../../i18n/translation";
 import { tagDisplay } from "../../i18n/taxonomy";
 import { getTagList } from "../../utils/content-utils";
 import { getTagUrl } from "../../utils/url-utils";
+import { dedupeTagsByDisplay } from "../../i18n/taxonomy";
 import ButtonTag from "../control/ButtonTag.astro";
 import WidgetLayout from "./WidgetLayout.astro";
 
@@ -25,9 +26,9 @@ const style = Astro.props.style;
 ---
 <WidgetLayout name={t(lang, I18nKey.tags)} id="tags" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT} class={className} style={style}>
     <div class="flex gap-2 flex-wrap">
-        {tags.map(t0 => (
-            <ButtonTag href={getTagUrl(t0.name, lang)} label={tFmt(lang, I18nKey.viewTag, tagDisplay(t0.name, lang))}>
-                {tagDisplay(t0.name, lang)}
+        {dedupeTagsByDisplay(tags.map((x) => x.name), lang).map((name) => (
+            <ButtonTag href={getTagUrl(name, lang)} label={tFmt(lang, I18nKey.viewTag, tagDisplay(name, lang))}>
+                {tagDisplay(name, lang)}
             </ButtonTag>
         ))}
     </div>

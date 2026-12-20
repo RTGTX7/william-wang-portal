@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 import I18nKey from "../i18n/i18nKey";
 import { langFromPath } from "../i18n/locale";
 import { i18n, t, tFmt } from "../i18n/translation";
-import { categoryDisplay, tagDisplay } from "../i18n/taxonomy";
+import { categoryDisplay, tagDisplay, dedupeTagsByDisplay } from "../i18n/taxonomy";
 import { formatDate, formatDateToYYYYMMDD } from "../utils/date-utils";
 import { getCategoryUrl, getTagUrl } from "../utils/url-utils";
 
@@ -72,7 +72,7 @@ const lang = langFromPath(Astro.url.pathname);
             <Icon name="material-symbols:tag-rounded" class="text-xl"></Icon>
         </div>
         <div class="flex flex-row flex-nowrap items-center">
-            {tags.map((tag, i) => (
+            {dedupeTagsByDisplay(tags, lang).map((tag, i) => (
                 <div class:list={[{"hidden": i == 0}, "mx-1.5 text-[var(--meta-divider)] text-sm"]}>/</div>
                 <a href={getTagUrl(tag, lang)} aria-label={tFmt(lang, I18nKey.viewTag, tagDisplay(tag, lang))}
                    class="link-lg transition text-50 text-sm font-medium
