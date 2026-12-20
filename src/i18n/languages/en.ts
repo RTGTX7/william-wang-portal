@@ -63,6 +63,6 @@ export const en: Translation = {
 	[Key.notFoundMsg]: "This page has drifted into another galaxy.",
 	[Key.backHome]: "Back to Home",
 	[Key.profileName]: "William Wang",
-	[Key.profileBio]: "Researcher · Engineer · AI Enthusiast — exploring AI, machine learning, autonomous driving, and intelligent systems.",
+	[Key.profileBio]: "Exploring the intersection of technology and science — from AI, machine learning, and computer engineering to astronomy, astrophotography, and beyond.",
 	[Key.themeSwitch]: "Theme",
 };

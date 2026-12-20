@@ -46,13 +46,17 @@ export function tagDisplay(tag: string, lang: Lang): string {
 /** Nav link display names (config holds raw names; here they become locale keys). */
 const NAV_LABEL_KEY: Record<string, I18nKey> = {
 	番剧: I18nKey.navAnime,
+	"番剧 Anime": I18nKey.navAnime,
 	Anime: I18nKey.navAnime,
 	漫画: I18nKey.navManga,
+	"漫画 Manga": I18nKey.navManga,
 	Manga: I18nKey.navManga,
 	小说: I18nKey.navNovel,
+	"小说 Novel": I18nKey.navNovel,
 	Novel: I18nKey.navNovel,
 	Novels: I18nKey.navNovel,
 	归档: I18nKey.navFileStorage,
+	"归档 Archive": I18nKey.navFileStorage,
 	Archive: I18nKey.navFileStorage,
 	"File Storage": I18nKey.navFileStorage,
 	文件库: I18nKey.navFileStorage,

@@ -63,6 +63,6 @@ export const zh_CN: Translation = {
 	[Key.notFoundMsg]: "这一页漂去了别的星系。",
 	[Key.backHome]: "返回首页",
 	[Key.profileName]: "王文斌",
-	[Key.profileBio]: "研究者 · 工程师 · AI 爱好者 — 专注于人工智能、机器学习、自动驾驶与智能系统。",
+	[Key.profileBio]: "探索技术与科学的交汇 —— 从人工智能、机器学习、计算机工程，到天文与天文摄影，乃至更远。",
 	[Key.themeSwitch]: "主题",
 };
