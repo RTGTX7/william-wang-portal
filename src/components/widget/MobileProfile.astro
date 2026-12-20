@@ -17,10 +17,10 @@ const config = profileConfig;
                           class="h-full w-full"></ImageWrapper>
         </a>
         <div class="min-w-0 flex-1">
-            <a href={url('/about/')} class="block truncate font-bold text-base transition hover:text-[var(--primary)]">
+            <a href={url('/about/')} class="block truncate font-bold text-base text-neutral-800 dark:text-neutral-100 transition hover:text-[var(--primary)]">
                 {config.name}
             </a>
-            <div class="truncate text-xs text-neutral-400 transition">{config.bio}</div>
+            <div class="truncate text-xs text-neutral-500 dark:text-neutral-400 transition">{config.bio}</div>
         </div>
         <div class="flex shrink-0 gap-1.5">
             {config.links.map(item =>
