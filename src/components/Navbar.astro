@@ -38,7 +38,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
         <div class="hidden lg:flex items-center gap-1">
             {links.map((l) => {
                 const label = navLabel(l.name, lang);
-                const href = l.external ? l.url : url(l.url);
+                const href = l.external ? l.url : url(langHref(l.url, lang));
                 const base = url(l.url).replace(/\/+$/, "");
                 const active =
                     !l.external &&

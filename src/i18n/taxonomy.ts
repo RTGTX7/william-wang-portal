@@ -83,6 +83,8 @@ const NAV_LABEL_KEY: Record<string, I18nKey> = {
 	Archive: I18nKey.navFileStorage,
 	"File Storage": I18nKey.navFileStorage,
 	文件库: I18nKey.navFileStorage,
+	文章归档: I18nKey.navBlogArchive,
+	"Blog Archive": I18nKey.navBlogArchive,
 	About: I18nKey.about,
 	关于: I18nKey.about,
 };
