@@ -20,13 +20,16 @@ async function getRawSortedPosts() {
 export async function getSortedPosts() {
 	const sorted = await getRawSortedPosts();
 
-	for (let i = 1; i < sorted.length; i++) {
-		sorted[i].data.nextSlug = sorted[i - 1].slug;
-		sorted[i].data.nextTitle = sorted[i - 1].data.title;
+	// prev/next navigation walks primary-language posts only,
+	// so an EN post never links to its zh twin
+	const primary = sorted.filter((p) => !p.slug.split("/").includes("zh"));
+	for (let i = 1; i < primary.length; i++) {
+		primary[i].data.nextSlug = primary[i - 1].slug;
+		primary[i].data.nextTitle = primary[i - 1].data.title;
 	}
-	for (let i = 0; i < sorted.length - 1; i++) {
-		sorted[i].data.prevSlug = sorted[i + 1].slug;
-		sorted[i].data.prevTitle = sorted[i + 1].data.title;
+	for (let i = 0; i < primary.length - 1; i++) {
+		primary[i].data.prevSlug = primary[i + 1].slug;
+		primary[i].data.prevTitle = primary[i + 1].data.title;
 	}
 
 	return sorted;

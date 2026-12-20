@@ -41,10 +41,10 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		{ name: "番剧", url: "https://bangumi.bbmi.me", external: true },
-		{ name: "漫画", url: "https://manga.bbmi.me", external: true },
-		{ name: "小说", url: "https://novel.bbmi.me", external: true },
-		{ name: "归档", url: "https://alist.bbmi.me", external: true },
+		{ name: "番剧 Anime", url: "https://bangumi.bbmi.me", external: true },
+		{ name: "漫画 Manga", url: "https://manga.bbmi.me", external: true },
+		{ name: "小说 Novel", url: "https://novel.bbmi.me", external: true },
+		{ name: "归档 Archive", url: "https://alist.bbmi.me", external: true },
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{

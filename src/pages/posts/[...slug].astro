@@ -16,13 +16,25 @@ import { formatDateToYYYYMMDD } from "../../utils/date-utils";
 
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
-	return blogEntries.map((entry) => ({
-		params: { slug: entry.slug },
-		props: { entry },
-	}));
+	const slugs = new Set(blogEntries.map((e) => e.slug));
+	return blogEntries.map((entry) => {
+		const parts = entry.slug.split("/");
+		let alt: string | null;
+		if (parts.includes("zh")) {
+			alt = parts.filter((p) => p !== "zh").join("/");
+		} else {
+			const i = parts.lastIndexOf("typecho");
+			alt = [...parts.slice(0, i + 1), "zh", ...parts.slice(i + 1)].join("/");
+		}
+		return {
+			params: { slug: entry.slug },
+			props: { entry, altSlug: alt && slugs.has(alt) ? alt : null },
+		};
+	});
 }
 
-const { entry } = Astro.props;
+const { entry, altSlug } = Astro.props;
+const isZhPost = entry.slug.split("/").includes("zh");
 const { Content, headings } = await entry.render();
 
 const { remarkPluginFrontmatter } = await entry.render();
@@ -68,6 +80,17 @@ const jsonLd = {
                     </div>
                 </div>
             </div>
+
+            <!-- language switch -->
+            {altSlug &&
+                <div class="flex justify-end mb-3 onload-animation">
+                    <a href={getPostUrlBySlug(altSlug)} rel="alternate"
+                       hreflang={isZhPost ? "en" : "zh"}
+                       class="btn-regular rounded-lg h-8 px-3 text-xs font-bold active:scale-95">
+                        <Icon name="fa6-solid:globe" class="mr-1 text-[0.9rem]"></Icon>
+                        {isZhPost ? "English" : "中文"}
+                    </a>
+                </div>}
 
             <!-- title -->
             <div class="relative onload-animation">
