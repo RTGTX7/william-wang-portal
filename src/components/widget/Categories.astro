@@ -1,11 +1,15 @@
 ---
 import I18nKey from "../../i18n/i18nKey";
-import { i18n } from "../../i18n/translation";
+import { langFromPath } from "../../i18n/locale";
+import { i18n, t, tFmt } from "../../i18n/translation";
+import { categoryDisplay } from "../../i18n/taxonomy";
 import { getCategoryList } from "../../utils/content-utils";
+import { getCategoryUrl } from "../../utils/url-utils";
 import ButtonLink from "../control/ButtonLink.astro";
 import WidgetLayout from "./WidgetLayout.astro";
 
 const categories = await getCategoryList();
+const lang = langFromPath(Astro.url.pathname);
 
 const COLLAPSED_HEIGHT = "7.5rem";
 const COLLAPSE_THRESHOLD = 5;
@@ -20,16 +24,19 @@ const className = Astro.props.class;
 const style = Astro.props.style;
 ---
 
-<WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}
+<WidgetLayout name={t(lang, I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}
                 class={className} style={style}
 >
-    {categories.map((c) =>
-        <ButtonLink
-            url={c.url}
-            badge={String(c.count)}
-            label={`View all posts in the ${c.name.trim()} category`}
-        >
-            {c.name.trim()}
-        </ButtonLink>
-    )}
+    {categories.map((c) => {
+        const display = categoryDisplay(c.name, lang);
+        return (
+            <ButtonLink
+                url={getCategoryUrl(c.name, lang)}
+                badge={String(c.count)}
+                label={tFmt(lang, I18nKey.viewCategory, display)}
+            >
+                {display}
+            </ButtonLink>
+        );
+    })}
 </WidgetLayout>

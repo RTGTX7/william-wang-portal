@@ -1,10 +1,12 @@
 <script lang="ts">
 import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
+import { i18n, t } from "@i18n/translation";
 import Icon from "@iconify/svelte";
 import { url } from "@utils/url-utils.ts";
 import { onMount } from "svelte";
 import type { SearchResult } from "@/global";
+
+export let lang: "en" | "zh" = "en";
 
 let keywordDesktop = "";
 let keywordMobile = "";
@@ -76,7 +78,7 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 		}
 
 		result = searchResults;
-		setPanelVisibility(result.length > 0, isDesktop);
+		setPanelVisibility(!!keyword && initialized, isDesktop);
 	} catch (error) {
 		console.error("Search error:", error);
 		result = [];
@@ -144,14 +146,14 @@ $: if (initialized && keywordMobile) {
       dark:bg-white/5 dark:hover:bg-white/10 dark:focus-within:bg-white/10
 ">
     <Icon icon="material-symbols:search" class="absolute text-[18px] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-    <input placeholder="{i18n(I18nKey.search)}" bind:value={keywordDesktop} on:focus={() => search(keywordDesktop, true)}
+    <input placeholder={t(lang, I18nKey.searchPlaceholder)} bind:value={keywordDesktop} on:focus={() => search(keywordDesktop, true)}
            class="transition-all pl-9 text-sm bg-transparent outline-0 placeholder:text-black/30 dark:placeholder:text-white/30
          h-full w-36 xl:w-40 active:w-52 focus:w-52 text-black/50 dark:text-white/50"
     >
 </div>
 
 <!-- toggle btn for phone/tablet view -->
-<button on:click={togglePanel} aria-label="Search Panel" id="search-switch"
+<button on:click={togglePanel} aria-label={t(lang, I18nKey.search)} id="search-switch"
         class="btn-plain scale-animation lg:!hidden rounded-lg w-10 h-10 active:scale-90">
     <Icon icon="material-symbols:search" class="text-[18px]"></Icon>
 </button>
@@ -166,11 +168,27 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2">
       dark:bg-white/5 dark:hover:bg-white/10 dark:focus-within:bg-white/10
   ">
         <Icon icon="material-symbols:search" class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
-        <input placeholder="Search" bind:value={keywordMobile}
+        <input placeholder={t(lang, I18nKey.searchPlaceholder)} bind:value={keywordMobile}
                class="pl-10 absolute inset-0 text-sm bg-transparent outline-0
                focus:w-60 text-black/50 dark:text-white/50"
         >
     </div>
+
+    <!-- clear + empty state -->
+    {#if keywordDesktop || keywordMobile}
+        <button on:click={() => {
+                keywordDesktop = "";
+                keywordMobile = "";
+                search("", true);
+                search("", false);
+            }}
+                class="btn-plain rounded-lg px-3 py-2 mt-1 text-sm text-50 hover:text-[var(--primary)] transition">
+            {t(lang, I18nKey.clearSearch)}
+        </button>
+        {#if initialized && !isSearching && result.length === 0}
+            <div class="px-3 py-3 text-sm text-50">{t(lang, I18nKey.noResults)}</div>
+        {/if}
+    {/if}
 
     <!-- search results -->
     {#each result as item}

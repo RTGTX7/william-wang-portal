@@ -12,7 +12,7 @@ import { zh_CN } from "./languages/zh_CN";
 import { zh_TW } from "./languages/zh_TW";
 
 export type Translation = {
-	[K in I18nKey]: string;
+	[K in I18nKey]?: string;
 };
 
 const defaultTranslation = en;
@@ -23,6 +23,7 @@ const map: { [key: string]: Translation } = {
 	en_us: en,
 	en_gb: en,
 	en_au: en,
+	zh: zh_CN,
 	zh_cn: zh_CN,
 	zh_tw: zh_TW,
 	ja: ja,
@@ -44,5 +45,16 @@ export function getTranslation(lang: string): Translation {
 
 export function i18n(key: I18nKey): string {
 	const lang = siteConfig.lang || "en";
-	return getTranslation(lang)[key];
+	return getTranslation(lang)[key] ?? getTranslation("en")[key] ?? (key as string);
+}
+
+/** Per-route translation lookup: URL is the authoritative language state. */
+export function t(lang: string, key: I18nKey): string {
+	const v = getTranslation(lang)[key];
+	return v ?? getTranslation("en")[key] ?? (key as string);
+}
+
+/** Translation with %s placeholder substitution. */
+export function tFmt(lang: string, key: I18nKey, sub: string): string {
+	return t(lang, key).replaceAll("%s", sub);
 }

@@ -3,24 +3,29 @@
 // in one horizontal card, shown above the post list on <lg screens.
 import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
+import I18nKey from "../../i18n/i18nKey";
+import { langFromPath } from "../../i18n/locale";
+import { t } from "../../i18n/translation";
 import { url } from "../../utils/url-utils";
 import ImageWrapper from "../misc/ImageWrapper.astro";
 
 const config = profileConfig;
+const lang = langFromPath(Astro.url.pathname);
+const aboutHref = lang === "zh" ? url("/zh/about/") : url("/about/");
 ---
 
 <div class="card-base p-3 lg:hidden">
     <div class="flex items-center gap-3">
-        <a aria-label="Go to About Page" href={url('/about/')}
+        <a aria-label={t(lang, I18nKey.goToAbout)} href={aboutHref}
            class="relative shrink-0 h-14 w-14 overflow-hidden rounded-xl active:scale-95">
             <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author"
                           class="h-full w-full"></ImageWrapper>
         </a>
         <div class="min-w-0 flex-1">
-            <a href={url('/about/')} class="block break-words font-bold text-base text-neutral-800 dark:text-neutral-100 transition hover:text-[var(--primary)]">
-                {config.name}
+            <a href={aboutHref} class="block break-words font-bold text-base text-neutral-800 dark:text-neutral-100 transition hover:text-[var(--primary)]">
+                {t(lang, I18nKey.profileName)}
             </a>
-            <div class="text-xs text-neutral-500 dark:text-neutral-400 transition leading-snug">{config.bio}</div>
+            <div class="text-xs text-neutral-500 dark:text-neutral-400 transition leading-snug">{t(lang, I18nKey.profileBio)}</div>
         </div>
         <div class="flex shrink-0 gap-1.5">
             {config.links.map(item =>

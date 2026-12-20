@@ -16,6 +16,8 @@ import {
 	PAGE_WIDTH,
 } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
+import { langFromPath } from "../i18n/locale";
+import { langHref } from "../i18n/route-lang";
 import type { Favicon } from "../types/config";
 import { pathsEqual, url } from "../utils/url-utils";
 import "katex/dist/katex.css";
@@ -57,6 +59,12 @@ if (title) {
 
 const favicons: Favicon[] =
 	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
+
+// language-aware canonical + hreflang (URL is the authoritative language state)
+const curPathQ = Astro.url.pathname + Astro.url.search;
+const curLang = langFromPath(Astro.url.pathname);
+const hrefEn = new URL(langHref(curPathQ, "en"), Astro.url).href;
+const hrefZh = new URL(langHref(curPathQ, "zh"), Astro.url).href;
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
@@ -106,6 +114,9 @@ const bannerOffset =
 		<meta charset="UTF-8" />
 		<meta name="description" content={description || pageTitle}>
 		<meta name="author" content={profileConfig.name}>
+		<link rel="canonical" href={Astro.url}>
+		<link rel="alternate" hreflang="en" href={hrefEn}>
+		<link rel="alternate" hreflang="zh-CN" href={hrefZh}>
 
 		<meta property="og:site_name" content={siteConfig.title}>
 		<meta property="og:url" content={Astro.url}>

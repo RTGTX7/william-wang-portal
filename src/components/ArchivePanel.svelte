@@ -2,9 +2,11 @@
 import { onMount } from "svelte";
 
 import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
+import { i18n, t } from "../i18n/translation";
+import { tagDisplay } from "../i18n/taxonomy";
 import { getPostUrlBySlug } from "../utils/url-utils";
 
+export let lang: "en" | "zh" = "en";
 export let tags: string[];
 export let categories: string[];
 export let sortedPosts: Post[] = [];
@@ -38,7 +40,7 @@ function formatDate(date: Date) {
 }
 
 function formatTag(tagList: string[]) {
-	return tagList.map((t) => `#${t}`).join(" ");
+	return tagList.map((tg) => `#${tagDisplay(tg, lang)}`).join(" ");
 }
 
 onMount(async () => {
@@ -99,7 +101,7 @@ onMount(async () => {
                     ></div>
                 </div>
                 <div class="w-[70%] md:w-[80%] transition text-left text-50">
-                    {group.posts.length} {i18n(group.posts.length === 1 ? I18nKey.postCount : I18nKey.postsCount)}
+                    {group.posts.length} {t(lang, group.posts.length === 1 ? I18nKey.postCount : I18nKey.postsCount)}
                 </div>
             </div>
 
