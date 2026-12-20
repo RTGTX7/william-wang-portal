@@ -13,8 +13,8 @@ const links = Astro.props.links;
 <!-- Mobile expandable navigation: in-flow full-width panel that pushes the
      page content down (grid-rows 0fr/1fr), never an absolute popover. -->
 <div id="nav-menu-panel"
-     class="float-panel-closed grid w-full grid-rows-[1fr] border-t border-black/[0.06] dark:border-white/[0.08] transition-[grid-template-rows] duration-200 ease-out lg:hidden">
-    <div class="overflow-hidden">
+     class="float-panel-closed w-full lg:hidden">
+    <div class="overflow-hidden border-t border-black/[0.06] dark:border-white/[0.08]">
         <nav class="flex flex-col gap-0.5 px-2 py-2.5" aria-label="Mobile navigation">
             {links.map((link) => (
                 <a href={link.external ? link.url : url(link.url)}

@@ -128,9 +128,14 @@
         animation: lang-slide-out 300ms ease-out;
     }
 
-    /* mobile nav: in-flow panel collapses via grid-rows (id beats utility) */
-    #nav-menu-panel.float-panel-closed {
-        grid-template-rows: 0fr;
+    /* mobile nav: in-flow panel collapses via max-height (pushes content down) */
+    #nav-menu-panel {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 200ms ease-out;
+    }
+    #nav-menu-panel:not(.float-panel-closed) {
+        max-height: 26rem;
     }
     .text-30 {
         @apply text-black/30 dark:text-white/30
