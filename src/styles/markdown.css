@@ -1,5 +1,5 @@
 /* postcss-import merges main.css so @apply can resolve the custom
-   component classes (.link, .btn-regular-dark, .expand-animation). */
+   component classes (.card-base etc.) defined there. */
 @import "./main.css";
 
 .custom-md {

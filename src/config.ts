@@ -12,8 +12,8 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Personal Portal",
 	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
-		hue: 255, // Apple Blue — single accent of the Titanium Silver system
-		fixed: true, // Hide the theme color picker for visitors
+		hue: 250, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
+		fixed: false, // Hide the theme color picker for visitors
 	},
 	banner: {
 		enable: false,
@@ -41,7 +41,10 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		LinkPreset.Home,
+		{ name: "番剧", url: "https://bangumi.bbmi.me", external: true },
+		{ name: "漫画", url: "https://alist.bbmi.me", external: true },
+		{ name: "小说", url: "https://alist.bbmi.me", external: true },
+		{ name: "TV", url: "https://tv.bbmi.me", external: true },
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
