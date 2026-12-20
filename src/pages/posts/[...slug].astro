@@ -86,6 +86,7 @@ const jsonLd = {
                 <div class="flex justify-end mb-3 onload-animation">
                     <a href={getPostUrlBySlug(altSlug)} rel="alternate"
                        hreflang={isZhPost ? "en" : "zh"}
+                       onclick={`localStorage.setItem('ww-lang','${isZhPost ? "en" : "zh"}')`}
                        class="btn-regular rounded-lg h-8 px-3 text-xs font-bold active:scale-95">
                         <Icon name="fa6-solid:globe" class="mr-1 text-[0.9rem]"></Icon>
                         {isZhPost ? "English" : "中文"}

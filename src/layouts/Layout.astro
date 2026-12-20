@@ -60,7 +60,9 @@ const favicons: Favicon[] =
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
-	lang = `${siteConfig.lang}`;
+	const p = Astro.url.pathname;
+	// zh/ routes render Chinese: keep <html lang> and OG consistent
+	lang = p === "/zh" || p.startsWith("/zh/") ? "zh_CN" : `${siteConfig.lang}`;
 }
 const siteLang = lang.replace("_", "-");
 
@@ -78,6 +80,26 @@ const bannerOffset =
 	  data-overlayscrollbars-initialize
 >
 	<head>
+		<script is:inline>
+		(function () {
+			try {
+				var p = location.pathname;
+				var onZh = p === "/zh" || p.indexOf("/zh/") === 0;
+				var q = new URLSearchParams(location.search).get("lang");
+				if (q === "zh" || q === "en") {
+					localStorage.setItem("ww-lang", q);
+					history.replaceState(null, "", p + location.hash);
+				}
+				var s = localStorage.getItem("ww-lang");
+				if (!s) {
+					var n = (navigator.language || "").toLowerCase();
+					var want = n.indexOf("zh") === 0 ? "zh" : "en";
+					if (want === "zh" && !onZh) location.replace("/zh/");
+					else if (want === "en" && onZh) location.replace("/");
+				}
+			} catch (e) {}
+		})();
+		</script>
 
 		<title>{pageTitle}</title>
 
