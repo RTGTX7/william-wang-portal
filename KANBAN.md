@@ -1,7 +1,7 @@
 # KANBAN — william-wang-portal
 
 ## Backlog
-1. v2.5 Content: real email + avatar; media check for French L1 / music posts.
+- _none_
 
 ## In Progress
 - _none_
@@ -23,3 +23,4 @@
 - v3.0b audit polish: duplicate in-site Archive nav dropped (alist 归档 stays in nav, /archive/ moves to footer); No-Tags chip hidden when empty; coverless-card enter button = centered 52px square; language pill widened to true stadium.
 - v3.1 header redesign (editorial minimalism brief): 72px container / px-6; Home 20px icon in 40px target; links 15px/medium + pink underline active + aria-current; GitHub de-emphasized; search 144-160px h-10 with focus ring; theme/palette/lang all 40×40 + 18px icons; bidirectional sliding lang thumb (CSS keyframes, sessionStorage-gated, swup-aware); prefers-reduced-motion global fallback; links restored at ≥lg (1024) with w-36 search at lg.
 - v3.2 mobile repair (mobile brief): hamburger menu = in-flow full-width expandable panel (max-height collapse, pushes content down, never overlaps profile/posts); hamburger moved last + aria-expanded/aria-controls + menu↔close icon swap + Escape/outside-click/link-click close; toolbar order Search→palette→theme→lang→hamburger, gap 6px, px-3 mobile, lang pill 72px mobile / 88px desktop; profile name wraps (no truncate); post divider = hairline solid; verified 320-1440 × closed/open, keyboard nav, light+dark.
+- v2.5 Media check (closed, zero code changes): real email + avatar already landed above. French L1 (169 + zh twin) = pure text, no media refs. Music posts 108/111 (+ zh twins) `<audio src="/uploads/2025-02/{3204727298,3860575110}.flac">` — all 4 resolve in public/ and dist/ (13.8M + 21.5M); live anime.bbmi.me page 200, audio tag intact, range request 206 (seek works); preview :4321 same. Side note: `uploads/music/ChiliChill - 时光盲盒.flac` is orphaned (no post references it) — keep or prune at William's discretion.
