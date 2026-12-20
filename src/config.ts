@@ -42,8 +42,8 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		{ name: "番剧", url: "https://bangumi.bbmi.me", external: true },
-		{ name: "漫画", url: "https://alist.bbmi.me", external: true },
-		{ name: "小说", url: "https://alist.bbmi.me", external: true },
+		{ name: "漫画", url: "https://manga.bbmi.me", external: true },
+		{ name: "小说", url: "https://novel.bbmi.me", external: true },
 		{ name: "TV", url: "https://tv.bbmi.me", external: true },
 		LinkPreset.Archive,
 		LinkPreset.About,
@@ -68,7 +68,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "Email",
 			icon: "fa6-solid:envelope",
-			url: "mailto:william@example.com",
+			url: "mailto:dev@bgmi.local",
 		},
 	],
 };
