@@ -8,7 +8,8 @@ echo "[1/4] build..."
 pnpm run build
 
 echo "[2/4] ship dist to NAS (/volume1/web/portal)..."
-tar -C dist -cf - . | ssh nas 'mkdir -p /volume1/web/portal && tar -C /volume1/web/portal -xf -'
+# tar exits 1 on "file removed/changed as we read it" warnings (concurrent rebuilds); tolerate that code only
+{ tar -C dist -cf - . || [ $? -eq 1 ]; } | ssh nas 'mkdir -p /volume1/web/portal && tar -C /volume1/web/portal -xf -'
 
 echo "[3/4] restart portal-server on NAS (:8091)..."
 cat deploy/portal-server.py | ssh nas 'cat > /volume1/web/portal-server.py'
