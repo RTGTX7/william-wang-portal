@@ -44,7 +44,7 @@ export const navBarConfig: NavBarConfig = {
 		{ name: "番剧", url: "https://bangumi.bbmi.me", external: true },
 		{ name: "漫画", url: "https://manga.bbmi.me", external: true },
 		{ name: "小说", url: "https://novel.bbmi.me", external: true },
-		{ name: "TV", url: "https://tv.bbmi.me", external: true },
+		{ name: "归档", url: "https://alist.bbmi.me", external: true },
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
