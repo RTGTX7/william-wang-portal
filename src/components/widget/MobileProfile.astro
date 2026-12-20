@@ -20,7 +20,7 @@ const config = profileConfig;
             <a href={url('/about/')} class="block truncate font-bold text-base text-neutral-800 dark:text-neutral-100 transition hover:text-[var(--primary)]">
                 {config.name}
             </a>
-            <div class="truncate text-xs text-neutral-500 dark:text-neutral-400 transition">{config.bio}</div>
+            <div class="text-xs text-neutral-500 dark:text-neutral-400 transition leading-snug">{config.bio}</div>
         </div>
         <div class="flex shrink-0 gap-1.5">
             {config.links.map(item =>
