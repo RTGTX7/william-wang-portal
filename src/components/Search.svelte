@@ -146,7 +146,7 @@ $: if (initialized && keywordMobile) {
     <Icon icon="material-symbols:search" class="absolute text-[18px] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
     <input placeholder="{i18n(I18nKey.search)}" bind:value={keywordDesktop} on:focus={() => search(keywordDesktop, true)}
            class="transition-all pl-9 text-sm bg-transparent outline-0 placeholder:text-black/30 dark:placeholder:text-white/30
-         h-full w-40 active:w-52 focus:w-52 text-black/50 dark:text-white/50"
+         h-full w-36 xl:w-40 active:w-52 focus:w-52 text-black/50 dark:text-white/50"
     >
 </div>
 
