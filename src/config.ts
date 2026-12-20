@@ -68,7 +68,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "Email",
 			icon: "fa6-solid:envelope",
-			url: "mailto:dev@bgmi.local",
+			url: "mailto:williamwang12@cmail.carleton.ca",
 		},
 	],
 };
