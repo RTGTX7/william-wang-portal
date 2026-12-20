@@ -8,8 +8,15 @@ echo "[1/4] build..."
 pnpm run build
 
 echo "[2/4] ship dist to NAS (/volume1/web/portal)..."
-# tar exits 1 on "file removed/changed as we read it" warnings (concurrent rebuilds); tolerate that code only
-{ tar -C dist -cf - . || [ $? -eq 1 ]; } | ssh nas 'mkdir -p /volume1/web/portal && tar -C /volume1/web/portal -xf -'
+# delta sync without local rsync: md5 manifest both sides, ship only changed files
+ssh nas 'mkdir -p /volume1/web/portal'
+(cd dist && find . -type f -exec md5sum {} +) | sed -E 's/^([0-9a-f]{32})\s*\*/\1 /' | sort -k2 > /tmp/dep-local.md5
+ssh nas 'cd /volume1/web/portal && find . -type f -exec md5sum {} +' | sed -E 's/^([0-9a-f]{32})\s*\*/\1 /' | sort -k2 > /tmp/dep-remote.md5
+awk 'NR==FNR{r[$2]=$1; next} !(($2 in r) && r[$2]==$1){print $2}' /tmp/dep-remote.md5 /tmp/dep-local.md5 > /tmp/dep-changed.txt
+awk 'NR==FNR{l[$2]=1; next} !(($2 in l)){print $2}' /tmp/dep-local.md5 /tmp/dep-remote.md5 > /tmp/dep-deleted.txt
+echo "  changed: $(wc -l < /tmp/dep-changed.txt)  deleted: $(wc -l < /tmp/dep-deleted.txt)"
+if [ -s /tmp/dep-changed.txt ]; then tar -C dist -cf - -T /tmp/dep-changed.txt | ssh nas 'tar -C /volume1/web/portal -xf -'; fi
+if [ -s /tmp/dep-deleted.txt ]; then ssh nas 'cd /volume1/web/portal && xargs -d "\n" rm -f' < /tmp/dep-deleted.txt; fi
 
 echo "[3/4] restart portal-server on NAS (:8091)..."
 cat deploy/portal-server.py | ssh nas 'cat > /volume1/web/portal-server.py'

@@ -18,8 +18,8 @@ export function langHref(pathWithQuery: string, target: Lang): string {
 	const isZh = p === "/zh" || p.startsWith("/zh/");
 	if (target === "zh") {
 		const base = isZh ? p : "/zh" + p;
-		return (base === "/zh" ? "/zh/" : base + "/") + qs;
+		return (base === "/zh" ? "/zh/" : base.endsWith("/") ? base : base + "/") + qs;
 	}
 	const base = isZh ? (p === "/zh" ? "/" : p.slice(3)) : p;
-	return (base === "/" ? "/" : base + "/") + qs;
+	return (base === "/" ? "/" : base.endsWith("/") ? base : base + "/") + qs;
 }

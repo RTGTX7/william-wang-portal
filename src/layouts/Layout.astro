@@ -102,8 +102,20 @@ const bannerOffset =
 				if (!s) {
 					var n = (navigator.language || "").toLowerCase();
 					var want = n.indexOf("zh") === 0 ? "zh" : "en";
-					if (want === "zh" && !onZh) location.replace("/zh/");
-					else if (want === "en" && onZh) location.replace("/");
+					/* preserve page context: swap to the counterpart route, not the home page */
+					function counterpart(path, target) {
+						var parts = path.split("?");
+						var qs = parts[1] ? "?" + parts[1] : "";
+						var pp = parts[0].replace(/\/+$/, "") || "/";
+						var m = pp.match(/^\/posts\/typecho\/(zh\/)?(.+)$/);
+						if (m) return (target === "zh" ? "/posts/typecho/zh/" + m[2] : "/posts/typecho/" + m[2]) + "/" + qs;
+						var iz = pp === "/zh" || pp.indexOf("/zh/") === 0;
+						var base = target === "zh" ? (iz ? pp : "/zh" + pp) : (iz ? (pp === "/zh" ? "/" : pp.slice(3)) : pp);
+						if (base === "/") return "/" + qs;
+						return (base.charAt(base.length - 1) === "/" ? base : base + "/") + qs;
+					}
+					if (want === "zh" && !onZh) location.replace(counterpart(p + location.search, "zh"));
+					else if (want === "en" && onZh) location.replace(counterpart(p + location.search, "en"));
 				}
 			} catch (e) {}
 		})();

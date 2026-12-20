@@ -70,9 +70,10 @@ let links: NavBarLink[] = navBarConfig.links.map(
             {(() => {
                 const zh = lang === "zh";
                 const cur = Astro.url.pathname + Astro.url.search;
-                const cell = (label: string, href: string, active: boolean) => (
+                const cell = (label: string, href: string, active: boolean, target: "zh" | "en") => (
                     <a href={href} aria-label={label} title={label === "Zh" ? "中文" : "English"}
-                       onclick="sessionStorage.setItem('ww-lang-anim', '1')"
+                       data-no-swup
+                       onclick={`sessionStorage.setItem('ww-lang-anim', '1'); localStorage.setItem('ww-lang', '${target}')`}
                        class:list={[
                            "relative z-10 flex-1 h-full flex items-center justify-center text-[13px] rounded-full transition-colors duration-200",
                            active
@@ -88,8 +89,8 @@ let links: NavBarLink[] = navBarConfig.links.map(
                         <span id="lang-ind" aria-hidden="true"
                               class="absolute left-0.5 top-0.5 bottom-0.5 w-[calc(50%-0.25rem)] rounded-full bg-[var(--primary)]/20"
                               style={zh ? undefined : "transform:translateX(100%)"}></span>
-                        {cell("Zh", langHref(cur, "zh"), zh)}
-                        {cell("En", langHref(cur, "en"), !zh)}
+                        {cell("Zh", langHref(cur, "zh"), zh, "zh")}
+                        {cell("En", langHref(cur, "en"), !zh, "en")}
                     </div>
                 );
             })()}
@@ -172,7 +173,42 @@ loadButtonScript();
 		el.classList.remove("lang-thumb-zh", "lang-thumb-en");
 		void el.offsetWidth; // restart animation
 		el.classList.add(zh ? "lang-thumb-zh" : "lang-thumb-en");
-	}
+		}
+		/* swup swaps <main> but the navbar lives outside it — re-sync the language
+		pill (hrefs, active state, thumb) against the new URL after every visit. */
+		function counterpart(path, target) {
+		var parts = path.split("?");
+		var qs = parts[1] ? "?" + parts[1] : "";
+		var p = parts[0].replace(/\/+$/, "") || "/";
+		var m = p.match(/^\/posts\/typecho\/(zh\/)?(.+)$/);
+		if (m) return (target === "zh" ? "/posts/typecho/zh/" + m[2] : "/posts/typecho/" + m[2]) + "/" + qs;
+		var isZh = p === "/zh" || p.indexOf("/zh/") === 0;
+		var base;
+		if (target === "zh") base = isZh ? p : "/zh" + p;
+		else base = isZh ? (p === "/zh" ? "/" : p.slice(3)) : p;
+		if (base === "/") return "/" + qs;
+		return (base.charAt(base.length - 1) === "/" ? base : base + "/") + qs;
+		}
+		function syncLangPill() {
+		var path = location.pathname + location.search;
+		var zh = path === "/zh" || path.indexOf("/zh/") === 0 || /^\/posts\/typecho\/zh\//.test(path);
+		var zhCell = document.querySelector('a[aria-label="Zh"]');
+		var enCell = document.querySelector('a[aria-label="En"]');
+		if (!zhCell || !enCell) return;
+		zhCell.setAttribute("href", counterpart(path, "zh"));
+		enCell.setAttribute("href", counterpart(path, "en"));
+		var on = "text-[var(--primary)] font-semibold";
+		var off = "font-medium text-black/45 dark:text-white/45 hover:text-black/70 dark:hover:text-white/70";
+		zhCell.classList.toggle("font-semibold", zh);
+		zhCell.classList.toggle("text-[var(--primary)]", zh);
+		zhCell.classList.toggle("font-medium", !zh);
+		enCell.classList.toggle("font-semibold", !zh);
+		enCell.classList.toggle("text-[var(--primary)]", !zh);
+		enCell.classList.toggle("font-medium", zh);
+		var ind = document.getElementById("lang-ind");
+		if (ind) ind.style.transform = zh ? "" : "translateX(100%)";
+		}
+		document.addEventListener("swup:content-replaced", syncLangPill);
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", playLangAnim);
 	} else {
