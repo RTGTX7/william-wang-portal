@@ -69,6 +69,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
                     Astro.url.pathname.startsWith("/zh/");
                 const cell = (label: string, href: string, active: boolean) => (
                     <a href={href} aria-label={label} title={label === "Zh" ? "中文" : "English"}
+                       onclick="sessionStorage.setItem('ww-lang-anim', '1')"
                        class:list={[
                            "relative z-10 flex-1 h-full flex items-center justify-center text-[13px] rounded-full transition-colors duration-200",
                            active
@@ -82,8 +83,8 @@ let links: NavBarLink[] = navBarConfig.links.map(
                     <div class="ml-1.5 relative flex h-10 w-[5.5rem] items-center rounded-full bg-black/[0.05] dark:bg-white/[0.06] p-0.5 shrink-0"
                          role="group" aria-label="Language">
                         <span id="lang-ind" aria-hidden="true"
-                              class="absolute left-0.5 top-0.5 bottom-0.5 w-[calc(50%-0.25rem)] rounded-full bg-[var(--primary)]/20 transition-transform duration-300 ease-out"
-                              style="transform:translateX(100%)"></span>
+                              class="absolute left-0.5 top-0.5 bottom-0.5 w-[calc(50%-0.25rem)] rounded-full bg-[var(--primary)]/20"
+                              style={zh ? undefined : "transform:translateX(100%)"}></span>
                         {cell("Zh", url("/zh/") + "?lang=zh", zh)}
                         {cell("En", url("/") + "?lang=en", !zh)}
                     </div>
@@ -140,26 +141,26 @@ loadButtonScript();
 
 <script is:inline>
 (function () {
-	function slideLangInd() {
+	// slide the thumb only right after an explicit Zh/En click (flag set by
+	// the toggle cells); plain loads/refreshes keep the thumb static
+	function playLangAnim() {
+		if (sessionStorage.getItem("ww-lang-anim") !== "1") return;
+		sessionStorage.removeItem("ww-lang-anim");
 		var zh =
 			location.pathname === "/zh" ||
 			location.pathname.indexOf("/zh/") === 0;
 		var el = document.getElementById("lang-ind");
-		if (!el || !zh) return;
-		// double rAF: let the initial (En-position) frame paint so the
-		// transform transition visibly slides the thumb to Zh
-		requestAnimationFrame(function () {
-			requestAnimationFrame(function () {
-				el.style.transform = "translateX(0)";
-			});
-		});
+		if (!el) return;
+		el.classList.remove("lang-thumb-zh", "lang-thumb-en");
+		void el.offsetWidth; // restart animation
+		el.classList.add(zh ? "lang-thumb-zh" : "lang-thumb-en");
 	}
 	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", slideLangInd);
+		document.addEventListener("DOMContentLoaded", playLangAnim);
 	} else {
-		slideLangInd();
+		playLangAnim();
 	}
-	document.addEventListener("swup:content-replaced", slideLangInd);
+	document.addEventListener("swup:content-replaced", playLangAnim);
 })();
 </script>
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>

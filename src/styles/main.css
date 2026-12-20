@@ -103,6 +103,30 @@
             scroll-behavior: auto !important;
         }
     }
+
+    /* language toggle: thumb slides between segments on explicit switch only */
+    @keyframes lang-slide-in {
+        from {
+            transform: translateX(100%);
+        }
+        to {
+            transform: translateX(0);
+        }
+    }
+    @keyframes lang-slide-out {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(100%);
+        }
+    }
+    .lang-thumb-zh {
+        animation: lang-slide-in 300ms ease-out;
+    }
+    .lang-thumb-en {
+        animation: lang-slide-out 300ms ease-out;
+    }
     .text-30 {
         @apply text-black/30 dark:text-white/30
     }
