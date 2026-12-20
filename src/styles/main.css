@@ -92,6 +92,17 @@
         font-family: Roboto, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
             "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+        }
+    }
     .text-30 {
         @apply text-black/30 dark:text-white/30
     }

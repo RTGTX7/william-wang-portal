@@ -24,35 +24,44 @@ let links: NavBarLink[] = navBarConfig.links.map(
     <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation -->
     <div class:list={[
         className,
-        "card-base !overflow-visible max-w-[var(--page-width)] h-[4.5rem] !rounded-t-none mx-auto flex items-center justify-between px-4"]}>
+        "card-base !overflow-visible max-w-[var(--page-width)] h-[4.5rem] !rounded-t-none mx-auto flex items-center justify-between px-6"]}>
         <a href={url('/')} aria-label={siteConfig.title} title={siteConfig.title}
-           class="btn-plain scale-animation rounded-lg h-11 px-3 font-bold active:scale-95">
-            <div class="flex flex-row text-[var(--primary)] items-center text-md">
-                <Icon name="material-symbols:home-outline-rounded" class="text-[1.75rem] mb-1" />
-            </div>
+           class="btn-plain scale-animation rounded-lg h-10 w-10 flex items-center justify-center transition-colors text-black/55 dark:text-white/60 hover:text-[var(--primary)]">
+            <Icon name="material-symbols:home-outline-rounded" class="text-[20px]" />
         </a>
-        <div class="hidden xl:flex">
+        <div class="hidden xl:flex items-center gap-1">
             {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
-                          class="btn-plain scale-animation rounded-lg h-11 font-bold px-4 active:scale-95"
-                >
-                    <div class="flex items-center">
-                        {l.name}
-                    </div>
+                const href = l.external ? l.url : url(l.url);
+                const base = url(l.url).replace(/\/+$/, "");
+                const active =
+                    !l.external &&
+                    (Astro.url.pathname === url(l.url) ||
+                        (base !== "" && Astro.url.pathname.startsWith(base + "/")));
+                const deEmphasis = l.name === "GitHub";
+                return <a aria-label={l.name} title={l.name} href={href} target={l.external ? "_blank" : null}
+                          aria-current={active ? "page" : null}
+                          class:list={[
+                              "btn-plain scale-animation rounded-lg h-10 px-3 text-[15px] leading-[1.4] font-medium flex items-center transition-colors relative",
+                              active
+                                  ? "text-[var(--primary)] after:absolute after:left-3 after:right-3 after:bottom-[3px] after:h-[2px] after:rounded-full after:bg-[var(--primary)]"
+                                  : deEmphasis
+                                      ? "text-black/50 dark:text-white/50 hover:text-[var(--primary)]"
+                                      : "",
+                          ]}>
+                    {l.name}
                 </a>;
             })}
         </div>
-        <div class="flex">
-            <!--<SearchPanel client:load>-->
+        <div class="flex items-center gap-1">
             <Search client:only="svelte"></Search>
             {!siteConfig.themeColor.fixed && (
-                    <button aria-label="Display Settings" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
-                        <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
+                    <button aria-label="Display Settings" title="Appearance" class="btn-plain scale-animation rounded-lg h-10 w-10 active:scale-90" id="display-settings-switch">
+                        <Icon name="material-symbols:palette-outline" class="text-[18px]"></Icon>
                     </button>
             )}
             <LightDarkSwitch client:only="svelte"></LightDarkSwitch>
-            <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 xl:!hidden" id="nav-menu-switch">
-                <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
+            <button aria-label="Menu" title="Menu" class="btn-plain scale-animation rounded-lg w-10 h-10 active:scale-90 xl:!hidden" id="nav-menu-switch">
+                <Icon name="material-symbols:menu-rounded" class="text-[18px]"></Icon>
             </button>
             {(() => {
                 const zh =
@@ -61,19 +70,19 @@ let links: NavBarLink[] = navBarConfig.links.map(
                 const cell = (label: string, href: string, active: boolean) => (
                     <a href={href} aria-label={label} title={label === "Zh" ? "中文" : "English"}
                        class:list={[
-                           "relative z-10 flex-1 h-full flex items-center justify-center text-xs font-bold rounded-full transition-colors duration-200",
+                           "relative z-10 flex-1 h-full flex items-center justify-center text-[13px] rounded-full transition-colors duration-200",
                            active
-                               ? "text-[var(--primary)]"
-                               : "text-black/40 dark:text-white/40 hover:text-black/70 dark:hover:text-white/70",
+                               ? "text-[var(--primary)] font-semibold"
+                               : "font-medium text-black/45 dark:text-white/45 hover:text-black/70 dark:hover:text-white/70",
                        ]}>
                         {label}
                     </a>
                 );
                 return (
-                    <div class="ml-1.5 relative flex h-10 w-[6.5rem] items-center rounded-full border border-black/10 dark:border-white/10 bg-[var(--btn-regular-bg)] p-0.5 shrink-0"
+                    <div class="ml-1.5 relative flex h-10 w-[5.5rem] items-center rounded-full bg-black/[0.05] dark:bg-white/[0.06] p-0.5 shrink-0"
                          role="group" aria-label="Language">
                         <span id="lang-ind" aria-hidden="true"
-                              class="absolute left-0.5 top-0.5 bottom-0.5 w-[calc(50%-0.25rem)] rounded-full bg-[var(--card-bg)] shadow-sm transition-transform duration-300 ease-out"
+                              class="absolute left-0.5 top-0.5 bottom-0.5 w-[calc(50%-0.25rem)] rounded-full bg-[var(--primary)]/20 transition-transform duration-300 ease-out"
                               style="transform:translateX(100%)"></span>
                         {cell("Zh", url("/zh/") + "?lang=zh", zh)}
                         {cell("En", url("/") + "?lang=en", !zh)}
