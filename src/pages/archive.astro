@@ -6,7 +6,9 @@ import { i18n, t } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPostsList } from "../utils/content-utils";
 
-const sortedPostsList = await getSortedPostsList();
+const all = await getSortedPostsList();
+// EN archive shows primary-language posts only; zh twins live on /zh/archive/
+const sortedPostsList = all.filter((p) => !p.slug.split("/").includes("zh"));
 const lang = langFromPath(Astro.url.pathname);
 ---
 

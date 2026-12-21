@@ -3,7 +3,7 @@ import { onMount } from "svelte";
 
 import I18nKey from "../i18n/i18nKey";
 import { i18n, t } from "../i18n/translation";
-import { tagDisplay, dedupeTagsByDisplay } from "../i18n/taxonomy";
+import { tagDisplay, dedupeTagsByDisplay, categorySlug } from "../i18n/taxonomy";
 import { getPostUrlBySlug } from "../utils/url-utils";
 
 export let lang: "en" | "zh" = "en";
@@ -56,7 +56,7 @@ onMount(async () => {
 
 	if (categories.length > 0) {
 		filteredPosts = filteredPosts.filter(
-			(post) => post.data.category && categories.includes(post.data.category),
+			(post) => post.data.category && categories.includes(categorySlug(post.data.category)),
 		);
 	}
 

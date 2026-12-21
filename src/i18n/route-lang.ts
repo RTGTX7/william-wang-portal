@@ -9,11 +9,18 @@ export function langHref(pathWithQuery: string, target: Lang): string {
 	const [rawPath, query] = pathWithQuery.split("?");
 	const qs = query ? "?" + query : "";
 	const p = (rawPath.replace(/\/+$/, "") || "/") ;
-	const post = p.match(/^\/posts\/typecho\/(zh\/)?(.+)$/);
-	if (post) {
+	const segs = p.split("/").filter(Boolean);
+	if (segs[0] === "posts" && segs.length >= 3) {
+		const cat = segs[1];
+		const rest = segs.slice(2);
+		if (rest[0] === "zh") {
+			return target === "en"
+				? `/posts/${cat}/${rest.slice(1).join("/")}/${qs}`
+				: p + qs;
+		}
 		return target === "zh"
-			? `/posts/typecho/zh/${post[2]}/${qs}`
-			: `/posts/typecho/${post[2]}/${qs}`;
+			? `/posts/${cat}/zh/${rest.join("/")}/${qs}`
+			: p + qs;
 	}
 	const isZh = p === "/zh" || p.startsWith("/zh/");
 	if (target === "zh") {

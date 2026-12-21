@@ -5,10 +5,14 @@ import { t } from "./translation";
 /** Stable category identifiers -> localized display names. Slugs never change. */
 const CATEGORY_MAP: Record<string, { en: string; zh: string }> = {
 	code: { en: "Code", zh: "代码" },
+	academic: { en: "Academics", zh: "学术" },
 	health: { en: "Health", zh: "健康" },
 	anime: { en: "Anime", zh: "动漫" },
 	astro: { en: "Astronomy", zh: "天文" },
 	uncategorized: { en: "Uncategorized", zh: "未分类" },
+	moments: { en: "Moments", zh: "朋友圈" },
+	tech: { en: "Tech", zh: "技术" },
+	travel: { en: "Travel", zh: "旅行" },
 };
 
 /** Resolve a raw frontmatter category string ("代码-Code") to a stable slug. */
@@ -43,8 +47,12 @@ const TAG_MAP: Record<string, { en: string; zh: string }> = {
 	天文: { en: "Astronomy", zh: "天文" },
 	技术: { en: "Tech", zh: "技术" },
 	来自深渊: { en: "Made in Abyss", zh: "来自深渊" },
-	网易云破解计划: { en: "NetEase Cloud Unlocking", zh: "网易云破解计划" },
 	计划: { en: "Plans", zh: "计划" },
+	moments: { en: "Moments", zh: "朋友圈" },
+	travel: { en: "Travel", zh: "旅行" },
+	aurora: { en: "Aurora", zh: "极光" },
+	telescope: { en: "Telescope", zh: "望远镜" },
+	ai: { en: "AI", zh: "AI" },
 };
 
 export function tagDisplay(tag: string, lang: Lang): string {
