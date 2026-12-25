@@ -3,7 +3,7 @@
 Hi, I'm **William Wang** — researcher, engineer, and AI enthusiast based in Ottawa. ✦
 
 - Driving research on autonomous driving & control (ITSC 2027 submission in progress)
-- Writing matlab notes, config guides, and the odd certificate story
+- Writing course assignments, matlab notes, and other academic stuff
 - Catching anime, photographing nebulae, and listening to Kan Gao when debugging
 
 ## My Telescope Collection
